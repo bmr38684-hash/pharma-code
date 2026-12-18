@@ -1,0 +1,3706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>فارما كود | Pharma Code</title>
+
+  <!-- إعدادات تطبيق الويب التقدمي (PWA) للتثبيت على الشاشة الرئيسية للهاتف -->
+  <meta name="theme-color" content="#0891b2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="فارما كود" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="تطبيق فارما كود لتنظيم العادات الصحية اليومية وصيدلية البيت ومكتبة فك الشفرة التوعوية." />
+
+  <!-- أيقونة التطبيق المدمجة (SVG) للعمل بدون إنترنت -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230891b2'/%3E%3Cpath d='M32 16v32M16 32h32' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230891b2'/%3E%3Cpath d='M32 16v32M16 32h32' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- ملف Manifest مدمج لدعم التثبيت كـ PWA -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D9%81%D8%A7%D8%B1%D9%85%D8%A7%20%D9%83%D9%88%D8%AF%20%7C%20Pharma%20Code%22%2C%22short_name%22%3A%22%D9%81%D8%A7%D8%B1%D9%85%D8%A7%20%D9%83%D9%88%D8%AF%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f8fafc%22%2C%22theme_color%22%3A%22%230891b2%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%7D" />
+
+  <style>
+    :root {
+      --primary: #0891b2;
+      --primary-dark: #0e7490;
+      --primary-light: #ecfeff;
+      --primary-border: #cffafe;
+      --accent: #0d9488;
+      --bg: #f4f8fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --green-border: #86efac;
+      --yellow-bg: #fef3c7;
+      --yellow-text: #b45309;
+      --yellow-border: #fcd34d;
+      --red-bg: #fee2e2;
+      --red-text: #b91c1c;
+      --red-border: #fca5a5;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(8, 145, 178, 0.12);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    /* الوضع الليلي (Dark Mode) */
+    body.dark {
+      --bg: #0b1320;
+      --surface: #131f33;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #23334d;
+      --primary-light: #0f2c3f;
+      --primary-border: #164e63;
+      --green-bg: #052e16;
+      --green-text: #86efac;
+      --green-border: #166534;
+      --yellow-bg: #451a03;
+      --yellow-text: #fcd34d;
+      --yellow-border: #92400e;
+      --red-bg: #450a0a;
+      --red-text: #fca5a5;
+      --red-border: #991b1b;
+      background: #070d17;
+    }
+
+    body.dark .app-header,
+    body.dark .bottom-nav {
+      background: rgba(19, 31, 51, 0.95);
+    }
+
+    body.dark .form-control,
+    body.dark .goal-editor input,
+    body.dark .med-row,
+    body.dark .pharmacy-item,
+    body.dark .store-card,
+    body.dark .modal-card {
+      background: #0f192b;
+      color: var(--text);
+    }
+
+    body.dark .med-row.taken {
+      background: #06281a;
+    }
+
+    body.dark .pharmacy-item.status-soon {
+      background: #2b1806;
+    }
+
+    body.dark .pharmacy-item.status-expired {
+      background: #2a0c0c;
+    }
+
+    body.dark .timer-display {
+      background: linear-gradient(180deg, #0f2c3f, #131f33);
+    }
+
+    body.dark .affiliate-box {
+      background: linear-gradient(135deg, #0b2430, #0f292e);
+    }
+
+    body.dark .disclaimer-footer {
+      background: #131f33;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e6eff6;
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* حاوية التطبيق المتجاوبة للهواتف */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* الشريط العلوي */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(8, 145, 178, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      flex: 1;
+      padding: 16px 14px 96px;
+      overflow-y: auto;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* البطاقات */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* الأزرار */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease, background 0.14s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    .btn-ghost {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* شريط سلسلة الالتزام اليومي (Streak) */
+    .streak-card {
+      background: linear-gradient(135deg, #0891b2, #0d9488);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .streak-info h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .streak-info p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      opacity: 0.92;
+    }
+
+    .streak-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .streak-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .btn-share-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* أداة تفاعلات الأكل والدواء */
+    .interaction-card {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .interaction-result {
+      margin-top: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .interaction-result strong {
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* قسم شرب المياه */
+    .water-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .water-count {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .water-goal-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #06b6d4, #0d9488);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .water-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .goal-editor {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .goal-editor input {
+      width: 44px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 4px;
+      text-align: center;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .tip-box {
+      margin-top: 12px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* النماذج والحقول */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* قوائم المواعيد والأدوية */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .med-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fcfdfe;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .med-row.taken {
+      background: #f0fdf4;
+      border-color: var(--green-border);
+    }
+
+    .med-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .med-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .med-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-take {
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .med-row.taken .btn-take {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .btn-del {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #fee2e2;
+      background: #fff5f5;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* مؤقت الجلوس وصحة العمود الفقري */
+    .timer-display {
+      text-align: center;
+      padding: 14px 10px;
+      background: linear-gradient(180deg, var(--primary-light), #ffffff);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .timer-digits {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .timer-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .preset-pills {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .timer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* شارات الصلاحية في صيدلية البيت */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .summary-box {
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .summary-box.green { background: var(--green-bg); color: var(--green-text); border-color: var(--green-border); }
+    .summary-box.yellow { background: var(--yellow-bg); color: var(--yellow-text); border-color: var(--yellow-border); }
+    .summary-box.red { background: var(--red-bg); color: var(--red-text); border-color: var(--red-border); }
+
+    .summary-num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .summary-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 8px;
+    }
+
+    .pharmacy-item {
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-right-width: 5px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pharmacy-item.status-valid { border-right-color: #16a34a; }
+    .pharmacy-item.status-soon { border-right-color: #d97706; background: #fffbeb; }
+    .pharmacy-item.status-expired { border-right-color: #dc2626; background: #fef2f2; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .badge-valid { background: var(--green-bg); color: var(--green-text); }
+    .badge-soon { background: var(--yellow-bg); color: var(--yellow-text); }
+    .badge-expired { background: var(--red-bg); color: var(--red-text); }
+    .badge-cat { background: var(--primary-light); color: var(--primary-dark); }
+
+    /* دليل الحفظ السريع */
+    .storage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .storage-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .storage-emoji {
+      font-size: 1.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .storage-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 0 0 2px;
+      color: var(--text);
+    }
+
+    .storage-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* مكتبة فك الشفرة */
+    .knowledge-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .k-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .k-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .k-lines {
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+
+    .k-lines li {
+      position: relative;
+      padding-right: 14px;
+      margin-bottom: 4px;
+    }
+
+    .k-lines li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .btn-youtube {
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      width: 100%;
+    }
+
+    /* متجر فارما كود والترشيحات الاقتصادية */
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .store-card {
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.06);
+    }
+
+    .store-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .store-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ecfeff, #ccfbf1);
+      border: 1px solid #99f6e4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .store-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-whatsapp {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .price-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0e7490;
+      background: #ecfeff;
+      border: 1px solid #cffafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* قسم الترشيحات الاقتصادية (التسويق بالعمولة) */
+    .affiliate-box {
+      background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+      border: 1px dashed #0d9488;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .affiliate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .affiliate-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin: 0;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1px solid #ccfbf1;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .product-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .product-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    /* إخلاء المسؤولية الطبية */
+    .disclaimer-footer {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+
+    /* الإشعارات المنبثقة (Toast) والنافذة المنبثقة */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 400px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* مجموعات فترات اليوم */
+    .period-group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 10px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* تقرير آخر 7 أيام */
+    .weekly-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 110px;
+      padding: 10px 6px 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .week-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .week-bar-wrap {
+      width: 100%;
+      max-width: 24px;
+      height: 68px;
+      background: var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .week-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #06b6d4, #0d9488);
+      border-radius: 6px;
+      transition: height 0.3s ease;
+    }
+
+    .week-lbl {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* الكويز التفاعلي */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    /* سلة طلبات المتجر */
+    .cart-banner {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-item-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin: 3px;
+    }
+
+    /* شارة الباقة الاحترافية وملف الأسرة */
+    .pro-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .pro-btn.active-pro {
+      background: linear-gradient(135deg, #0d9488, #0891b2);
+    }
+
+    .profile-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      padding-bottom: 2px;
+    }
+
+    .pro-list {
+      margin: 10px 0 14px;
+      padding-right: 18px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .pro-list li {
+      margin-bottom: 5px;
+    }
+
+    /* تنسيق الطباعة وتصدير PDF */
+    @media print {
+      body { background: #fff !important; }
+      .app-shell { max-width: 100%; box-shadow: none; }
+      .app-header, .bottom-nav, .streak-card, form, .filter-bar, .row-actions, .btn-del, .profile-bar, .modal-backdrop, .toast, #enableNotifBtn, .timer-actions, .preset-pills {
+        display: none !important;
+      }
+      .main-content { padding: 0 !important; }
+      .tab-panel { display: block !important; }
+      #tab-decode { display: none !important; }
+      .card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+
+    /* شريط المسح الذكي للروشتة وعلبة الدواء */
+    .scan-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: linear-gradient(135deg, #ecfeff, #f0fdfa);
+      border: 1px dashed var(--primary);
+      border-radius: var(--radius-sm);
+    }
+
+    body.dark .scan-bar {
+      background: linear-gradient(135deg, #0b2430, #0f292e);
+    }
+
+    .scan-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .scan-item-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .scan-preview {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 10px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- الشريط العلوي -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">فارما كود | Pharma Code</h1>
+        <p class="brand-sub">رفيقك الذكي للعادات وصيدلية البيت</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="proHeaderBtn" class="pro-btn" title="باقة فارما كود برو">👑 برو</button>
+      <span id="todayDatePill" class="date-pill" style="display:none;">اليوم</span>
+      <button type="button" id="darkModeBtn" class="icon-btn" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">🌙</button>
+      <button type="button" id="backupModalBtn" class="icon-btn" title="النسخ الاحتياطي للبيانات" aria-label="النسخ الاحتياطي">💾</button>
+      <button type="button" id="openStoreQuickBtn" class="icon-btn" title="متجر فارما كود" aria-label="متجر فارما كود">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+      </button>
+      <button type="button" id="pwaInfoBtn" class="icon-btn" title="تثبيت التطبيق على الهاتف" aria-label="تثبيت التطبيق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- منطقة المحتوى -->
+  <main class="main-content">
+
+    <!-- ==================== القسم الأول: يومي ==================== -->
+    <section id="tab-daily" class="tab-panel active" aria-label="يومي">
+
+      <!-- مبدّل ملفات الأسرة (ميزة Pro) -->
+      <div class="profile-bar" id="familyProfileBar" aria-label="ملف الأسرة">
+        <button type="button" class="pill-btn active" data-profile="me">👤 حسابي</button>
+        <button type="button" class="pill-btn" data-profile="father">👨 الأب 🔒</button>
+        <button type="button" class="pill-btn" data-profile="mother">👩 الأم 🔒</button>
+        <button type="button" class="pill-btn" data-profile="child">🧒 الطفل 🔒</button>
+        <button type="button" class="pill-btn" data-profile="other">➕ فرد آخر 🔒</button>
+      </div>
+
+      <!-- شريط تحدي الالتزام اليومي ومشاركة الإنجاز -->
+      <div class="streak-card">
+        <div class="streak-info">
+          <h2>🔥 سلسلة الالتزام اليومي</h2>
+          <p id="streakSubtitle">أكمل هدف المياه أو جرعاتك لتحافظ على سلسلتك</p>
+        </div>
+        <div class="streak-actions">
+          <div class="streak-badge"><span id="streakCount">1</span> يوم</div>
+          <button type="button" id="shareProgressBtn" class="btn-share-light">مشاركة</button>
+        </div>
+      </div>
+
+      <!-- 1. عدّاد شرب المياه اليومي -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">عدّاد شرب المياه اليومي</h2>
+              <p class="card-subtitle">ترطيب جسمك يحافظ على نشاطك وتركيزك</p>
+            </div>
+          </div>
+          <div class="goal-editor" title="تعديل الهدف اليومي">
+            <span>الهدف:</span>
+            <input type="number" id="waterGoalInput" min="1" max="20" value="8" aria-label="الهدف اليومي للأكواب" />
+          </div>
+        </div>
+
+        <div class="water-hero">
+          <div>
+            <div class="water-count"><span id="waterCurrent">0</span> <span class="water-goal-label">/ <span id="waterGoalDisplay">8</span> أكواب</span></div>
+          </div>
+          <div id="waterPercentBadge" class="badge badge-cat">0%</div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="waterProgressTrack">
+          <div class="progress-fill" id="waterProgressBar"></div>
+        </div>
+
+        <div class="water-controls">
+          <button type="button" id="addWaterBtn" class="btn btn-primary" style="flex:1;">+ كوب مياه</button>
+          <button type="button" id="subWaterBtn" class="btn btn-ghost btn-sm" title="إنقاص كوب">-1</button>
+          <button type="button" id="resetWaterBtn" class="btn btn-ghost btn-sm" title="تصفير العدّاد">تصفير</button>
+        </div>
+
+        <div style="margin-top:10px; padding:8px 10px; background:var(--bg); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:0.76rem;">
+          <span style="font-weight:700; color:var(--text-muted);">⚖️ احسب هدفك بالوزن:</span>
+          <input type="number" id="weightCalcInput" min="20" max="200" placeholder="وزنك (كجم)" class="form-control" style="width:92px; padding:4px 6px; font-size:0.76rem;" />
+          <select id="activityCalcSelect" class="form-control" style="width:auto; padding:4px 6px; font-size:0.76rem;">
+            <option value="0">حركة عادية</option>
+            <option value="2">نشاط / رياضة</option>
+            <option value="1">قهوة كتير</option>
+          </select>
+          <button type="button" id="calcWaterGoalBtn" class="btn btn-secondary btn-sm" style="padding:4px 9px; font-size:0.74rem;">احسب</button>
+        </div>
+
+        <div class="tip-box" id="winterTipBox">
+          <span>❄️</span>
+          <span id="winterTipText">في أيام الشتاء يقل شعورنا بالعطش رغم حاجة الجسم للماء؛ اجعل كوب ماء دافئ بجانبك كل ساعتين.</span>
+        </div>
+      </article>
+
+      <!-- 2. منبّه مواعيد الفيتامينات والأدوية اليومية -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">مواعيد الفيتامينات والأدوية</h2>
+              <p class="card-subtitle">تُعاد ضبط الحالة تلقائياً مع بداية كل يوم</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scan-bar">
+          <label class="scan-btn" title="تصوير الروشتة أو علبة الدواء لاستخراج البيانات تلقائياً">
+            <span>📷 صوّر الروشتة أو الدواء (تعبئة تلقائية)</span>
+            <input type="file" id="scanInputRoutine" accept="image/*" capture="environment" style="display:none;" />
+          </label>
+          <button type="button" class="icon-btn" id="openScanSettingsBtn1" title="إعداد مفتاح AI">🔑</button>
+        </div>
+
+        <form id="routineForm" class="form-grid">
+          <div class="input-group">
+            <label for="routineName">اسم الدواء أو الفيتامين</label>
+            <input type="text" id="routineName" class="form-control" placeholder="مثال: فيتامين د3" required />
+          </div>
+          <div class="input-group">
+            <label for="routineTime">وقت الجرعة</label>
+            <input type="time" id="routineTime" class="form-control" value="09:00" required />
+          </div>
+          <div class="input-group">
+            <label for="routineMeal">العلاقة بالأكل</label>
+            <select id="routineMeal" class="form-control">
+              <option value="بعد الأكل">بعد الأكل</option>
+              <option value="قبل الأكل">قبل الأكل</option>
+              <option value="على الريق">على الريق</option>
+              <option value="أي وقت">أي وقت</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="routinePills">عدد الأقراص المتبقية (اختياري)</label>
+            <input type="number" id="routinePills" class="form-control" min="0" max="500" placeholder="مثال: 20" />
+          </div>
+          <div class="form-full" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:2px;">
+            <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); align-self:center; white-space:nowrap;">قوالب جاهزة:</span>
+            <button type="button" class="pill-btn" data-tpl="winter">❄️ فيتامينات الشتاء</button>
+            <button type="button" class="pill-btn" data-tpl="focus">⚡ الطاقة والتركيز</button>
+            <button type="button" class="pill-btn" data-tpl="fasting">🌙 جدول الصيام</button>
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-secondary btn-block">+ إضافة للمتابعة اليومية</button>
+          </div>
+        </form>
+
+        <div id="routineList" class="item-list"></div>
+      </article>
+
+      <!-- 3. مؤقت الجلوس وصحة العمود الفقري -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">مؤقت الجلوس وصحة العمود الفقري</h2>
+              <p class="card-subtitle">قف وافرد ظهرك وتحرك لدقيقة عند انتهاء المؤقت</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="preset-pills" id="timerPresets">
+          <button type="button" class="pill-btn active" data-minutes="45">45 دقيقة</button>
+          <button type="button" class="pill-btn" data-minutes="60">60 دقيقة</button>
+          <button type="button" class="pill-btn" data-minutes="30">30 دقيقة</button>
+        </div>
+
+        <div class="timer-display">
+          <div class="timer-digits" id="timerDigits">45:00</div>
+          <div class="timer-status" id="timerStatus">جاهز للبدء — حافظ على استقامة ظهرك</div>
+        </div>
+
+        <div class="timer-actions">
+          <button type="button" id="timerToggleBtn" class="btn btn-primary">بدء المؤقت</button>
+          <button type="button" id="timerResetBtn" class="btn btn-ghost">إعادة ضبط</button>
+        </div>
+        <div style="margin-top:8px; text-align:center;">
+          <button type="button" id="enableNotifBtn" class="btn btn-ghost btn-sm" style="width:100%;">🔔 تفعيل إشعارات المتصفح عند انتهاء المؤقت</button>
+        </div>
+      </article>
+
+      <!-- 4. تقرير التزام آخر 7 أيام -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon">📊</div>
+            <div>
+              <h2 class="card-title">تقرير التزام آخر 7 أيام</h2>
+              <p class="card-subtitle">نسبة إنجاز هدف شرب المياه يومياً</p>
+            </div>
+          </div>
+        </div>
+        <div id="weeklyChart" class="weekly-chart"></div>
+      </article>
+
+    </section>
+
+    <!-- ==================== القسم الثاني: صيدلية البيت ==================== -->
+    <section id="tab-pharmacy" class="tab-panel" aria-label="صيدلية البيت">
+
+      <!-- ملخص الصلاحية -->
+      <div class="summary-strip">
+        <div class="summary-box green">
+          <span class="summary-num" id="countValid">0</span>
+          <span class="summary-lbl">صالح</span>
+        </div>
+        <div class="summary-box yellow">
+          <span class="summary-num" id="countSoon">0</span>
+          <span class="summary-lbl">خلال 30 يوماً</span>
+        </div>
+        <div class="summary-box red">
+          <span class="summary-num" id="countExpired">0</span>
+          <span class="summary-lbl">منتهي</span>
+        </div>
+      </div>
+
+      <!-- نموذج إضافة دواء لصيدلية البيت -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">سجل الأدوية المنزلية</h2>
+              <p class="card-subtitle">تابع تاريخ الصلاحية ومكان الحفظ بأمان</p>
+            </div>
+          </div>
+          <button type="button" id="exportPdfBtn" class="btn btn-secondary btn-sm">📄 تقرير PDF</button>
+        </div>
+
+        <div class="scan-bar">
+          <label class="scan-btn" title="تصوير علبة الدواء لقراءة الاسم وتاريخ الصلاحية تلقائياً">
+            <span>📷 مسح علبة الدواء بالصورة (تعبئة تلقائية)</span>
+            <input type="file" id="scanInputPharmacy" accept="image/*" capture="environment" style="display:none;" />
+          </label>
+          <button type="button" class="icon-btn" id="openScanSettingsBtn2" title="إعداد مفتاح AI">🔑</button>
+        </div>
+
+        <form id="pharmacyForm" class="form-grid">
+          <div class="input-group">
+            <label for="medName">اسم الدواء</label>
+            <input type="text" id="medName" class="form-control" placeholder="مثال: باراسيتامول" required />
+          </div>
+          <div class="input-group">
+            <label for="medCategory">الفئة</label>
+            <select id="medCategory" class="form-control">
+              <option value="مسكن">مسكن</option>
+              <option value="فيتامين">فيتامين</option>
+              <option value="برد">برد</option>
+              <option value="عناية">عناية</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="medExpiry">تاريخ انتهاء الصلاحية</label>
+            <input type="date" id="medExpiry" class="form-control" required />
+          </div>
+          <div class="input-group">
+            <label for="medLocation">مكان الحفظ</label>
+            <input type="text" id="medLocation" class="form-control" placeholder="مثال: درج الغرفة / الثلاجة" required />
+          </div>
+          <div class="input-group">
+            <label for="medOpenedDate">تاريخ الفتح (اختياري)</label>
+            <input type="date" id="medOpenedDate" class="form-control" />
+          </div>
+          <div class="input-group">
+            <label for="medOpenedDays">صلاحية بعد الفتح</label>
+            <select id="medOpenedDays" class="form-control">
+              <option value="0">حسب تاريخ العلبة فقط</option>
+              <option value="7">7 أيام (شراب محلول)</option>
+              <option value="14">14 يوماً</option>
+              <option value="28">28 يوماً (قطرات العين)</option>
+              <option value="90">3 شهور</option>
+              <option value="180">6 شهور</option>
+            </select>
+          </div>
+          <div class="form-full">
+            <button type="submit" class="btn btn-primary btn-block">+ إضافة لصيدلية البيت</button>
+          </div>
+        </form>
+
+        <div class="filter-bar" id="pharmacyFilterBar">
+          <button type="button" class="pill-btn active" data-filter="الكل">الكل</button>
+          <button type="button" class="pill-btn" data-filter="مسكن">مسكن</button>
+          <button type="button" class="pill-btn" data-filter="فيتامين">فيتامين</button>
+          <button type="button" class="pill-btn" data-filter="برد">برد</button>
+          <button type="button" class="pill-btn" data-filter="عناية">عناية</button>
+        </div>
+
+        <div id="pharmacyList" class="item-list"></div>
+      </article>
+
+      <!-- دليل الحفظ السريع -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title-wrap">
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">دليل الحفظ السريع</h2>
+              <p class="card-subtitle">إرشادات توعوية عامة لحفظ كل شكل دوائي</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="storage-grid">
+          <div class="storage-card">
+            <span class="storage-emoji">💊</span>
+            <div>
+              <h3 class="storage-title">الأقراص</h3>
+              <p class="storage-desc">تُحفظ في مكان جاف وبارد بعيداً عن رطوبة الحمام وحرارة المطبخ وأشعة الشمس المباشرة.</p>
+            </div>
+          </div>
+          <div class="storage-card">
+            <span class="storage-emoji">🧬</span>
+            <div>
+              <h3 class="storage-title">الكبسولات</h3>
+              <p class="storage-desc">حساسة جداً للرطوبة والحرارة؛ أبقِها داخل شريطها الأصلي في درجة حرارة الغرفة المعتدلة.</p>
+            </div>
+          </div>
+          <div class="storage-card">
+            <span class="storage-emoji">🧴</span>
+            <div>
+              <h3 class="storage-title">الشراب</h3>
+              <p class="storage-desc">أغلق الغطاء بإحكام بعد الاستخدام، وبعض الأنواع بعد الحلّ تحتاج الحفظ في باب الثلاجة حسب النشرة.</p>
+            </div>
+          </div>
+          <div class="storage-card">
+            <span class="storage-emoji">💧</span>
+            <div>
+              <h3 class="storage-title">القطرات</h3>
+              <p class="storage-desc">تُحفظ في مكان بارد ونظيف؛ تذكّر أن صلاحية قطرات العين بعد الفتح غالباً ما تكون محدودة بـ 28 يوماً.</p>
+            </div>
+          </div>
+          <div class="storage-card">
+            <span class="storage-emoji">🩹</span>
+            <div>
+              <h3 class="storage-title">المراهم والكريمات</h3>
+              <p class="storage-desc">تُحفظ بعيداً عن الحرارة العالية لمنع انفصال مكوناتها، مع إغلاق الأنبوب جيداً بعد كل استعمال.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ==================== القسم الثالث: فك الشفرة ==================== -->
+    <section id="tab-decode" class="tab-panel" aria-label="فك الشفرة">
+
+      <!-- أداة اسأل قبل ما تاخد (تفاعلات الأكل والدواء) -->
+      <article class="interaction-card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div class="card-title-wrap">
+            <div class="card-icon">☕</div>
+            <div>
+              <h2 class="card-title">اسأل قبل ما تاخد</h2>
+              <p class="card-subtitle">تفاعلات سريعة بين الأكل والمشروبات والأدوية الشائعة</p>
+            </div>
+          </div>
+        </div>
+        <div class="filter-bar" id="interactionPills" style="margin-top:0;">
+          <button type="button" class="pill-btn active" data-inter="iron">الحديد والشاي</button>
+          <button type="button" class="pill-btn" data-inter="abx">المضاد الحيوي</button>
+          <button type="button" class="pill-btn" data-inter="pain">المسكنات والقهوة</button>
+          <button type="button" class="pill-btn" data-inter="vitd">فيتامين د</button>
+          <button type="button" class="pill-btn" data-inter="thyroid">أدوية الغدة 👑</button>
+          <button type="button" class="pill-btn" data-inter="bp">أدوية الضغط 👑</button>
+        </div>
+        <div class="interaction-result" id="interactionResult"></div>
+      </article>
+
+      <!-- كويز 30 ثانية: اختبر معلوماتك -->
+      <article class="quiz-card">
+        <div class="card-header" style="margin-bottom:6px;">
+          <div class="card-title-wrap">
+            <div class="card-icon">🎯</div>
+            <div>
+              <h2 class="card-title">اختبر معلوماتك في 30 ثانية</h2>
+              <p class="card-subtitle" id="quizProgress">سؤال 1 من 4</p>
+            </div>
+          </div>
+          <button type="button" id="nextQuizBtn" class="btn btn-ghost btn-sm">السؤال التالي ↻</button>
+        </div>
+        <p id="quizQuestion" style="font-size:0.9rem; font-weight:700; margin:6px 0;"></p>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div id="quizFeedback" class="interaction-result" style="display:none;"></div>
+      </article>
+
+      <!-- شريط تصفية الفئات المعرفية -->
+      <div class="card" style="padding:12px;">
+        <div class="filter-bar" id="decodeFilterBar" style="margin-top:0;">
+          <button type="button" class="pill-btn active" data-kcat="الكل">الكل</button>
+          <button type="button" class="pill-btn" data-kcat="العناية في الشتاء">العناية في الشتاء</button>
+          <button type="button" class="pill-btn" data-kcat="أسرار جسم الإنسان">أسرار جسم الإنسان</button>
+          <button type="button" class="pill-btn" data-kcat="فك شفرة الأدوية">فك شفرة الأدوية</button>
+        </div>
+      </div>
+
+      <!-- البطاقات المعرفية السريعة -->
+      <div id="knowledgeContainer"></div>
+
+      <!-- متجر فارما كود (التسويق بالعمولة + الطلب السريع عبر واتساب) -->
+      <section id="storeSection" class="affiliate-box" aria-label="متجر فارما كود">
+        <div class="affiliate-header">
+          <h2 class="affiliate-title">🛍️ متجر فارما كود | ترشيحات اقتصادية</h2>
+          <span class="badge badge-cat">مرتبط بالقناة</span>
+        </div>
+        <div class="filter-bar" id="storeFilterBar" style="margin-top:0;">
+          <button type="button" class="pill-btn active" data-scat="الكل">الكل</button>
+          <button type="button" class="pill-btn" data-scat="عناية الشتاء">عناية الشتاء</button>
+          <button type="button" class="pill-btn" data-scat="تنظيم الأدوية">تنظيم الأدوية</button>
+          <button type="button" class="pill-btn" data-scat="أدوات الترطيب">أدوات الترطيب</button>
+        </div>
+        <div id="affiliateContainer" class="store-grid"></div>
+        <div id="storeCartBox" class="cart-banner" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.86rem; color:var(--primary-dark);">🛒 سلة الطلبات المجمّعة (<span id="cartCount">0</span>)</strong>
+            <button type="button" id="clearCartBtn" class="btn btn-ghost btn-sm">إفراغ</button>
+          </div>
+          <div id="cartItemsWrap" style="margin-bottom:8px;"></div>
+          <a id="cartWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-block">
+            إرسال الطلب المجمّع عبر واتساب 💬
+          </a>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- تنبيه إخلاء المسؤولية الطبية -->
+    <footer class="disclaimer-footer">
+      المعلومات للتوعية العامة والتنظيم فقط ولا تغني عن استشارة الطبيب أو الصيدلي
+    </footer>
+
+  </main>
+
+  <!-- شريط التنقل السفلي من 3 أقسام -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-btn active" data-target="tab-daily">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+      </svg>
+      <span>يومي</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="tab-pharmacy">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6m-3-3h6"/>
+      </svg>
+      <span>صيدلية البيت</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="tab-decode">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      <span>فك الشفرة</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- إشعار منبثق -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- نافذة تعليمات التثبيت كـ PWA -->
+<div id="pwaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+  <div class="modal-card">
+    <h3 id="pwaModalTitle" style="margin:0 0 8px; font-size:1rem; color:var(--primary-dark);">تثبيت "فارما كود" على هاتفك</h3>
+    <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 10px;">
+      يعمل التطبيق محلياً في متصفحك ويحفظ بياناتك تلقائياً. لتثبيته كتطبيق على الشاشة الرئيسية:
+    </p>
+    <ul style="font-size:0.82rem; color:var(--text); padding-right:18px; margin:0 0 14px;">
+      <li style="margin-bottom:6px;"><strong>أندرويد (Chrome):</strong> اضغط على قائمة المتصفح (⋮) ثم اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong>.</li>
+      <li><strong>آيفون (Safari):</strong> اضغط على زر المشاركة (⬆️) ثم اختر <strong>"إضافة إلى الصفحة الرئيسية"</strong>.</li>
+    </ul>
+    <button type="button" id="closePwaModal" class="btn btn-primary btn-block">حسناً، فهمت</button>
+  </div>
+</div>
+
+<!-- نافذة النسخ الاحتياطي والاستعادة -->
+<div id="backupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+  <div class="modal-card">
+    <h3 id="backupModalTitle" style="margin:0 0 8px; font-size:1rem; color:var(--primary-dark);">💾 النسخ الاحتياطي واستعادة البيانات</h3>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 12px;">
+      احفظ نسخة من أدوية صيدلية البيت ومواعيدك وسجل المياه في ملف، أو استعدها في أي وقت.
+    </p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+      <button type="button" id="exportDataBtn" class="btn btn-primary btn-sm">تصدير ملف JSON</button>
+      <label class="btn btn-secondary btn-sm" style="cursor:pointer; margin:0;">
+        استيراد ملف JSON
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+      </label>
+    </div>
+    <button type="button" id="closeBackupModal" class="btn btn-ghost btn-block btn-sm">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة الترقية لباقة Pharma Code Pro وتفعيل الكود -->
+<div id="proModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h3 id="proModalTitle" style="margin:0; font-size:1.02rem; color:var(--primary-dark);">👑 باقة فارما كود برو (Pro)</h3>
+      <span id="proStatusBadge" class="badge badge-cat">النسخة المجانية</span>
+    </div>
+    <p id="proPriceText" style="font-size:0.82rem; color:var(--text-muted); margin:0 0 6px;">
+      افتح كافة الميزات المتقدمة لمتابعة صحة أسرتك:
+    </p>
+    <ul class="pro-list">
+      <li><strong>اشتراك عائلي واحد (حتى 5 أفراد):</strong> متابعة منفصلة لك وللأب والأم والطفل.</li>
+      <li><strong>كود خصم تأسيسي لمتابعي القناة:</strong> خصم خاص عند إرسال الكود <code>PHARMA50</code> عبر واتساب.</li>
+      <li><strong>سجل غير محدود:</strong> إضافة عدد لا نهائي من الأدوية والمواعيد.</li>
+      <li><strong>موسوعة التفاعلات الكاملة:</strong> أدوية الغدة والضغط والمزيد.</li>
+      <li><strong>تقرير PDF للطباعة:</strong> لمراجعة الأدوية مع الطبيب أو الصيدلي.</li>
+    </ul>
+
+    <div id="proPaymentBox" style="background:var(--primary-light); border:1px solid var(--primary-border); border-radius:10px; padding:10px; font-size:0.78rem; margin-bottom:10px;">
+      <div style="font-weight:700; color:var(--primary-dark); margin-bottom:4px;">💳 الدفع الآمن عبر InstaPay أو المحفظة الإلكترونية</div>
+      <div style="color:var(--text-muted); margin-bottom:8px;">لخصوصيتك، اضغط الزر بالأسفل للتواصل معنا مباشرة عبر واتساب واستلام بيانات التحويل وكود التفعيل فوراً.</div>
+      <a id="proWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-block">
+        طلب التفعيل عبر واتساب / InstaPay 💬
+      </a>
+      <button type="button" id="copyInstapayBtn" class="btn btn-secondary btn-sm btn-block" style="margin-top:6px;">
+        📋 نسخ بيانات تحويل InstaPay
+      </button>
+      <button type="button" id="startFreeTrialBtn" class="btn btn-primary btn-sm btn-block" style="margin-top:6px;">
+        🎁 جرّب باقة Pro مجاناً لمدة 3 أيام
+      </button>
+    </div>
+
+    <div style="display:flex; gap:6px; margin-bottom:10px;">
+      <input type="text" id="proKeyInput" class="form-control" placeholder="أدخل كود التفعيل (مثال: PHARMA-PRO-2026)" />
+      <button type="button" id="activateProBtn" class="btn btn-primary btn-sm" style="white-space:nowrap;">تفعيل</button>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <button type="button" id="deactivateProBtn" class="btn btn-ghost btn-sm" style="display:none; flex:1;">العودة للمجاني</button>
+      <button type="button" id="closeProModal" class="btn btn-ghost btn-sm" style="flex:1;">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة المسح الذكي للروشتة وعلبة الدواء -->
+<div id="scanModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scanModalTitle">
+  <div class="modal-card" style="max-height:86vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h3 id="scanModalTitle" style="margin:0; font-size:0.98rem; color:var(--primary-dark);">📷 المسح الذكي للروشتة / الدواء</h3>
+      <div style="display:flex; gap:6px;">
+        <button type="button" id="toggleScanKeyBtn" class="btn btn-ghost btn-sm" title="إعداد مفتاح AI">🔑</button>
+        <button type="button" id="closeScanModal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+    </div>
+
+    <div id="scanKeyPanel" style="display:none; background:var(--primary-light); border:1px solid var(--primary-border); border-radius:10px; padding:10px; margin-bottom:10px; font-size:0.78rem;">
+      <div style="font-weight:700; color:var(--primary-dark); margin-bottom:4px;">مفتاح Gemini API (للقراءة التلقائية من الصورة):</div>
+      <div style="display:flex; gap:6px;">
+        <input type="password" id="geminiKeyInput" class="form-control" placeholder="AIza..." style="padding:6px 8px; font-size:0.78rem;" />
+        <button type="button" id="saveGeminiKeyBtn" class="btn btn-primary btn-sm">حفظ</button>
+      </div>
+      <div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">يُحفظ المفتاح محلياً على جهازك فقط.</div>
+    </div>
+
+    <img id="scanPreviewImg" class="scan-preview" alt="صورة الروشتة أو الدواء" style="display:none;" />
+    <div id="scanStatusMsg" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;"></div>
+    <div id="scanResultsList"></div>
+
+    <div id="scanActionsRow" style="display:none; gap:8px; margin-top:10px;">
+      <button type="button" id="confirmScanAllBtn" class="btn btn-primary btn-sm" style="flex:1;">✅ حفظ في يومي + صيدلية البيت</button>
+    </div>
+    <div id="scanFallbackHint" style="font-size:0.72rem; color:var(--text-muted); text-align:center; margin-top:8px;">
+      راجع البيانات المستخرجة قبل الحفظ — للتنظيم فقط ولا يغني عن استشارة الصيدلي.
+    </div>
+  </div>
+</div>
+
+<script>
+  /* =========================================================================
+     إعدادات الروابط والمحتوى (سهولة التعديل المستقبلي)
+     يمكنك تعديل روابط يوتيوب وروابط التسويق بالعمولة مباشرة من هنا
+     ========================================================================= */
+
+  // 1) قائمة بطاقات "فك الشفرة" وروابط فيديوهات يوتيوب المقابلة لقناة @Pharma_Code_1
+  const YOUTUBE_CARDS = [
+    // --- أحدث الفيديوهات المضافة ---
+    {
+      id: "k_brain_off",
+      category: "أسرار جسم الإنسان",
+      title: "🆕 ليه مخك بيفصل مع إن جسمك مش تعبان؟!",
+      lines: [
+        "الإرهاق الذهني بيحصل لما تستنزف تركيزك بين الإشعارات والقرارات الصغيرة طول اليوم.",
+        "قلة شرب الماء مع الجلوس المتواصل بيقللان كفاءة الانتباه والذاكرة المؤقتة.",
+        "استراحة دقيقة كل 45 دقيقة وكوب ماء بيرجعوا لمخك صفاءه بسرعة."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/00EQKao2-AY"
+    },
+    {
+      id: "k_para_ibu",
+      category: "فك شفرة الأدوية",
+      title: "🆕 باراسيتامول ولا إيبوبروفين؟ إيه الفرق وإمتى تاخد كل واحد؟",
+      lines: [
+        "الباراسيتامول أخف على المعدة ومناسب للصداع والحرارة والآلام البسيطة اليومية.",
+        "الإيبوبروفين مضاد للالتهاب وأقوى مع التورم أو آلام العضلات لكن يُؤخذ بعد الأكل.",
+        "تجنّب الجمع العشوائي بين المسكنات وراجع الصيدلي لو عندك مشاكل في المعدة أو الضغط."
+      ],
+      youtubeUrl: "https://www.youtube.com/watch?v=OY3t8o-uJso"
+    },
+    {
+      id: "k_split_pill",
+      category: "فك شفرة الأدوية",
+      title: "🆕 إوعى تكسر القرص ده! الفرق بين المحزوز والمغلف",
+      lines: [
+        "القرص المحزوز (اللي فيه خط في النص) غالباً مصمم للتقسيم المتساوي للجرعة.",
+        "أما القرص المغلف أو ممتد المفعول فكسره بيدمر طبقة الحماية وممكن يهيّج المعدة أو يسرّع الامتصاص.",
+        "اسأل الصيدلي دايماً قبل ما تكسر أو تطحن أي قرص."
+      ],
+      youtubeUrl: "https://www.youtube.com/watch?v=Y0M6oHt1J6g"
+    },
+    {
+      id: "k_soda",
+      category: "أسرار جسم الإنسان",
+      title: "ايه اللي هيحصل لو بدلت المياه بالمشروبات الغازية؟",
+      lines: [
+        "استبدال الماء بالصودا يرفع استهلاك السكر والسعرات دون ترطيب فعلي للخلايا.",
+        "الأحماض والكافيين قد يؤثران على مينا الأسنان وتوازن السوائل إذا اعتمدت عليها يومياً.",
+        "الماء النقي يظل الخيار الأسرع والأكثر أماناً لدعم الكلى والتركيز."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/JNCAaIzS9uw"
+    },
+    {
+      id: "k_winter_4",
+      category: "العناية في الشتاء",
+      title: "جسمك في الشتاء: 4 ظواهر غريبة بتحصل لك كل يوم!",
+      lines: [
+        "تنقبض الأوعية الدموية الطرفية للحفاظ على حرارة الأعضاء الحيوية، فيقل الإحساس بالعطش.",
+        "يزداد جفاف الشفاه والمفاصل وتشعر أحياناً بالخمول مع قلة التعرض للشمس.",
+        "تنظيم شرب الماء الدافئ والحركة البسيطة كل ساعة يدعمان نشاطك طوال اليوم."
+      ],
+      youtubeUrl: "https://www.youtube.com/watch?v=wSPiy6KT4T4"
+    },
+    {
+      id: "k_numbness",
+      category: "أسرار جسم الإنسان",
+      title: "ليه إيدك بتنمل فجأة وإنت نايم أو ماسك الموبايل؟",
+      lines: [
+        "الضغط المتواصل على العصب أو الأوعية الدموية يقلل وصول الإشارات العصبية مؤقتاً.",
+        "تغيير الوضعية وتحريك الذراع يعيدان تدفق الدم وتعود الإحساسات الطبيعية تدريجياً.",
+        "لو تكرر التنميل بدون سبب واضح أو صاحبه ضعف في العضلات، استشر الطبيب."
+      ],
+      youtubeUrl: "https://www.youtube.com/watch?v=AUgqhYanIx8"
+    },
+    {
+      id: "k_winter_crack",
+      category: "العناية في الشتاء",
+      title: "ليه جسمك بيفضل مشقق في الشتاء؟",
+      lines: [
+        "الهواء البارد والجاف يسحب الرطوبة من الطبقة السطحية للجلد بسرعة مضاعفة.",
+        "الماء الساخن جداً أثناء الاستحمام يزيل طبقة الدهون الطبيعية التي تحمي البشرة.",
+        "الترطيب خلال دقائق بعد التجفيف مع شرب الماء بانتظام يحافظان على نعومة الجلد."
+      ],
+      youtubeUrl: "https://www.youtube.com/@Pharma_Code_1/shorts"
+    },
+    {
+      id: "k_abx",
+      category: "فك شفرة الأدوية",
+      title: "أخطر غلطة: إيقاف المضاد الحيوي بعد يومين!",
+      lines: [
+        "تحسن الأعراض بعد يومين لا يعني القضاء التام على البكتيريا المسببة للعدوى.",
+        "التوقف المبكر يترك البكتيريا الأقوى على قيد الحياة فتطوّر مقاومة للمضاد الحيوي.",
+        "التزم دائماً بالمدة الكاملة الموصوفة من الطبيب لحماية صحتك."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/XZfYtYIk2dE"
+    },
+    {
+      id: "k_eff",
+      category: "فك شفرة الأدوية",
+      title: "لماذا يعمل الفوار أسرع من القرص العادي؟",
+      lines: [
+        "الفوار يذوب مسبقاً في كوب الماء قبل البلع، فتصل المادة الفعالة جاهزة للامتصاص.",
+        "القرص العادي يحتاج وقتاً إضافياً للتفتت والذوبان داخل المعدة أولاً.",
+        "انتظر حتى يهدأ الفوران تماماً قبل الشرب وتجنب الإفراط لاحتوائه على أملاح."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/gpL3hGnMFuI"
+    },
+    {
+      id: "k_cap",
+      category: "فك شفرة الأدوية",
+      title: "سر الكبسولة الدوائية ذات القطعتين!",
+      lines: [
+        "تُصنع الكبسولات الصلبة من قطعتين لتغليف البودرة الدوائية وحمايتها من الضوء والرطوبة.",
+        "تساعد على إخفاء الطعم المر وتسهيل البلع مع كوب ماء كامل.",
+        "لا يُنصح بفتح الكبسولة أو تفريغ محتواها إلا إذا أوضح الصيدلي إمكانية ذلك."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/ZL0HT-vsGhM"
+    },
+    {
+      id: "k_nasal",
+      category: "فك شفرة الأدوية",
+      title: "احذر من الإفراط في نقط الأنف!",
+      lines: [
+        "تعمل نقط إزالة الاحتقان بسرعة عبر تضييق الأوعية الدموية داخل الأنف.",
+        "استخدامها المتكرر لأكثر من 3 إلى 5 أيام متواصلة يسبب احتقاناً ارتدادياً أشد.",
+        "استشر الصيدلي لاختيار بخاخ ماء البحر الآمن للاستخدام اليومي في البرد."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/gXK5VLe-k5s"
+    },
+    {
+      id: "k_pain",
+      category: "أسرار جسم الإنسان",
+      title: "رحلة الدواء داخل جسمك حتى القضاء على الألم",
+      lines: [
+        "بعد البلع، يمر الدواء بالمعدة والأمعاء ليُمتص عبر الدم إلى الكبد ثم الدورة الدموية.",
+        "يبحث عن المستقبلات والإشارات الكيميائية المسؤولة عن الألم والالتهاب ليهدّئها.",
+        "تختلف سرعة المفعول حسب الشكل الدوائي وحالة المعدة وشرب الماء الكافي."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/kmeRBshCfDA"
+    },
+    {
+      id: "k_hair",
+      category: "أسرار جسم الإنسان",
+      title: "كيف تتم زراعة الشعر؟ أسرار البصيلات",
+      lines: [
+        "تعتمد زراعة الشعر على نقل بصيلات صحية مقاومة للتساقط من المنطقة المانحة.",
+        "تمر البصيلات المزروعة بدورة نمو طبيعية قد تشمل تساقطاً مؤقتاً في البداية.",
+        "النتيجة النهائية تظهر تدريجياً خلال أشهر مع العناية الطبية المنتظمة."
+      ],
+      youtubeUrl: "https://www.youtube.com/shorts/W9aZ43NW8Vo"
+    },
+    {
+      id: "k_factory",
+      category: "فك شفرة الأدوية",
+      title: "إزاي بتتصنع الأقراص جوه المصنع؟",
+      lines: [
+        "تمر البودرة الدوائية بمراحل خلط وتحبب دقيقة لضمان تساوي الجرعة في كل قرص.",
+        "تُكبس الأقراص تحت ضغط محسوب وتُغلف أحياناً لحمايتها من الرطوبة أو حمض المعدة.",
+        "تخضع كل تشغيلة لاختبارات جودة وتفتت قبل وصولها إلى صيدلية بيتك."
+      ],
+      youtubeUrl: "https://www.youtube.com/@Pharma_Code_1/videos"
+    }
+  ];
+
+  // 2) إعدادات متجر فارما كود (روابط التسويق بالعمولة من أمازون مصر + رقم واتساب)
+  // ضع كود التسويق بالعمولة الخاص بك من أمازون مصر (Tracking ID) هنا مرة واحدة فقط
+  // مثال: "pharmacode-21" — وسيُضاف تلقائياً لجميع روابط أمازون في المتجر
+  const AMAZON_AFFILIATE_TAG = "";
+
+  // ضع رقم واتساب بيزنس الخاص بك بصيغة دولية بدون + (مثال مصر: 2010XXXXXXXX)
+  // رقم واتساب / إنستاباي مخفي عن الواجهة (يُستخدم فقط عند الضغط على أزرار التواصل أو النسخ)
+  const _PC_W = "MjAxMDk4OTAyMTEy";
+  const _PC_I = "MDEwOTg5MDIxMTI=";
+  const WHATSAPP_ORDER_NUMBER = atob(_PC_W);
+
+  // 2.5) إعدادات باقة فارما كود برو (الاشتراك المدفوع وأكواد التفعيل)
+  // عدّل السعر وحساب إنستاباي وفودافون كاش وأكواد التفعيل الخاصة بك هنا:
+  const PRO_CONFIG = {
+    priceLabel: "اشتراك رمزي: 39 جنيه / شهر (أو 199 جنيه سنوياً)",
+    instapay: atob(_PC_I),
+    vodafoneCash: atob(_PC_I),
+    // يمكنك إضافة أكواد تفعيل جديدة للمشتركين في هذه القائمة:
+    validKeys: ["PHARMA-PRO-2026", "PC-PRO-1042", "PC-PRO-1187", "PC-PRO-1294", "PC-PRO-1356", "PC-PRO-1479", "PC-PRO-1523", "PC-PRO-1688", "PC-PRO-1741", "PC-PRO-1895", "PC-PRO-1932", "PC-VIP-2054", "PC-VIP-2167", "PC-VIP-2289", "PC-VIP-2318", "PC-VIP-2490", "PC-FAM-3071", "PC-FAM-3145", "PC-FAM-3268", "PC-FAM-3392", "PC-FAM-3486", "PHARMA-50-A1", "PHARMA-50-B2", "PHARMA-50-C3", "PHARMA-50-D4", "PHARMA-50-E5"],
+    freeRoutineLimit: 3,
+    freePharmacyLimit: 8
+  };
+
+  function buildAffiliateUrl(baseUrl) {
+    const tag = AMAZON_AFFILIATE_TAG.trim();
+    if (!tag) return baseUrl;
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    return `${baseUrl}${sep}tag=${encodeURIComponent(tag)}`;
+  }
+
+
+  function buildAffiliateUrl(baseUrl) {
+    const tag = AMAZON_AFFILIATE_TAG.trim();
+    if (!tag) return baseUrl;
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    return `${baseUrl}${sep}tag=${encodeURIComponent(tag)}`;
+  }
+
+  const AFFILIATE_PRODUCTS = [
+    {
+      id: "p1",
+      storeCategory: "أدوات الترطيب",
+      relatedCategory: "العناية في الشتاء",
+      emoji: "💧",
+      name: "زجاجة مياه ذكية بمؤشر ساعات (1 لتر)",
+      priceLabel: "فئة اقتصادية",
+      description: "تذكير بصري بالساعات لتكملة هدفك اليومي من الماء وتجنب استبداله بالصودا.",
+      affiliateUrl: "https://www.amazon.eg/s?k=زجاجة+مياه+بمؤشر+ساعات+1+لتر"
+    },
+    {
+      id: "p2",
+      storeCategory: "عناية الشتاء",
+      relatedCategory: "العناية في الشتاء",
+      emoji: "🧴",
+      name: "كريم مرطب خالي من العطور للشتاء",
+      priceLabel: "مناسب يومياً",
+      description: "يساعد على حبس الرطوبة بعد الاستحمام وتقليل تشققات الجلد في البرد.",
+      affiliateUrl: "https://www.amazon.eg/s?k=كريم+مرطب+خالي+من+العطور+للبشرة+الجافة"
+    },
+    {
+      id: "p3",
+      storeCategory: "عناية الشتاء",
+      relatedCategory: "العناية في الشتاء",
+      emoji: "💋",
+      name: "بلسم مرطب للشفاه بالبانثينول",
+      priceLabel: "عناية مركزة",
+      description: "يحمي الشفاه من الجفاف والتشقق في الهواء البارد بدون طعم أو عطور مهيجة.",
+      affiliateUrl: "https://www.amazon.eg/s?k=مرطب+شفاه+بانثينول"
+    },
+    {
+      id: "p4",
+      storeCategory: "تنظيم الأدوية",
+      relatedCategory: "فك شفرة الأدوية",
+      emoji: "💊",
+      name: "منظم فيتامينات أسبوعي محكم الغلق",
+      priceLabel: "حماية من الرطوبة",
+      description: "علبة مقسمة لأيام الأسبوع تحمي الأقراص والكبسولات وتمنع نسيان الجرعات.",
+      affiliateUrl: "https://www.amazon.eg/s?k=منظم+ادوية+اسبوعي+7+ايام"
+    },
+    {
+      id: "p5",
+      storeCategory: "تنظيم الأدوية",
+      relatedCategory: "أسرار جسم الإنسان",
+      emoji: "🪑",
+      name: "وسادة دعم أسفل الظهر للمكتب",
+      priceLabel: "صحة العمود الفقري",
+      description: "تقلل الضغط على الفقرات القطنية أثناء الجلوس الطويل وتدعم استقامة الظهر.",
+      affiliateUrl: "https://www.amazon.eg/s?k=وسادة+دعم+اسفل+الظهر+للكرسي"
+    }
+  ];
+
+  // 3) بيانات أداة "اسأل قبل ما تاخد" (تفاعلات الأكل والدواء الشائعة)
+  const FOOD_DRUG_INTERACTIONS = {
+    iron: {
+      title: "أقراص الحديد × الشاي والقهوة والألبان",
+      tip: "الشاي والقهوة ومنتجات الألبان تقلل امتصاص الحديد بشكل واضح. يُفضل فصل الحديد عنها بساعتين على الأقل، وتناوله مع مصدر فيتامين سي (مثل عصير برتقال) لامتصاص أفضل."
+    },
+    abx: {
+      title: "بعض المضادات الحيوية × الألبان والكالسيوم",
+      tip: "بعض المضادات الحيوية (مثل التتراسيكلين والسيبروفلوكساسين) ترتبط بالكالسيوم في اللبن والجبن مما يقلل فعاليتها. افصل بينها وبين منتجات الألبان بساعتين، وأكمل الكورس كاملاً."
+    },
+    pain: {
+      title: "المسكنات × المعدة الفارغة والقهوة",
+      tip: "المسكنات المضادة للالتهاب (مثل الإيبوبروفين) قد تهيّج المعدة؛ تناولها بعد الأكل مع كوب ماء كامل، وتجنب الإفراط في الكافيين مع المسكنات المحتوية على كافيين."
+    },
+    vitd: {
+      title: "فيتامين د3 × الوجبة الرئيسية",
+      tip: "فيتامين د من الفيتامينات الذائبة في الدهون؛ تناوله مع أكبر وجبة تحتوي على دهون صحية (مثل الغداء) يرفع امتصاصه مقارنة بتناوله على معدة فارغة."
+    },
+    thyroid: {
+      title: "أدوية الغدة الدرقية (ليفوثيروكسين) × الأكل والفيتامينات",
+      tip: "تُؤخذ صباحاً على معدة فارغة تماماً بكوب ماء قبل الفطور بـ 30 إلى 60 دقيقة، وتُفصل عن الكالسيوم والحديد والقهوة بـ 4 ساعات على الأقل."
+    },
+    bp: {
+      title: "بعض أدوية الضغط × الجريب فروت والملح الزائد",
+      tip: "عصير الجريب فروت قد يرفع تركيز بعض أدوية الضغط في الدم؛ تجنبه ما لم يخبرك الصيدلي بخلاف ذلك، والتزم بتقليل الملح."
+    }
+  };
+
+  // 4) أسئلة كويز "اختبر معلوماتك" المرتبطة بفيديوهات القناة
+  const QUIZ_QUESTIONS = [
+    {
+      q: "ما أفضل وقت لشرب الشاي بعد تناول وجبة غنية بالحديد؟",
+      options: ["مباشرة بعد الأكل للهضم", "بعد ساعة إلى ساعتين من الأكل", "مع القرص مباشرة"],
+      correctIndex: 1,
+      explain: "الشاي يحتوي على التانين الذي يقلل امتصاص الحديد؛ انتظر ساعة إلى ساعتين بعد الوجبة.",
+      videoUrl: "https://www.youtube.com/@Pharma_Code_1/shorts"
+    },
+    {
+      q: "كم مدة استخدام نقط إزالة احتقان الأنف دون استشارة طبية؟",
+      options: ["3 إلى 5 أيام كحد أقصى", "شهر كامل يومياً", "طوال فصل الشتاء"],
+      correctIndex: 0,
+      explain: "الاستخدام لأكثر من 5 أيام متواصلة قد يسبب احتقاناً ارتدادياً أشد في الأنف.",
+      videoUrl: "https://www.youtube.com/shorts/gXK5VLe-k5s"
+    },
+    {
+      q: "لماذا يعمل الفوار أسرع من القرص العادي غالباً؟",
+      options: ["لأن لونه أفتح", "لأنه يذوب مسبقاً في الماء قبل البلع", "لأنه لا يدخل المعدة"],
+      correctIndex: 1,
+      explain: "ذوبان الفوار في الكوب يجهّز المادة الفعالة للامتصاص مباشرة دون انتظار تفتت القرص.",
+      videoUrl: "https://www.youtube.com/shorts/gpL3hGnMFuI"
+    },
+    {
+      q: "ما مدة صلاحية معظم قطرات العين بعد فتح العبوة؟",
+      options: ["تظل صالحة حتى تاريخ العلبة مهما طال", "غالباً 28 يوماً من تاريخ الفتح", "سنتان بعد الفتح"],
+      correctIndex: 1,
+      explain: "قطرات العين حساسة للتلوث بعد الفتح وغالباً تنتهي صلاحيتها بعد 28 يوماً (راجع النشرة).",
+      videoUrl: "https://www.youtube.com/@Pharma_Code_1"
+    }
+  ];
+
+  // نصائح تحفيزية قصيرة لشرب الماء في الشتاء
+  const WINTER_HYDRATION_TIPS = [
+    "في أيام الشتاء يقل شعورنا بالعطش رغم حاجة الجسم للماء؛ اجعل كوب ماء دافئ بجانبك كل ساعتين.",
+    "ابدأ صباحك بكوب ماء بدرجة حرارة الغرفة لتنشيط الدورة الدموية قبل القهوة.",
+    "جفاف الشفاه والبشرة في البرد قد يكون أول علامة على نقص شرب المياه اليومي.",
+    "اربط شرب كوب الماء بعادة ثابتة مثل بعد كل صلاة أو قبل كل وجبة."
+  ];
+
+  /* =========================================================================
+     إدارة الحالة والتخزين المحلي (LocalStorage)
+     ========================================================================= */
+  const STORAGE_KEY = "pharma_code_app_state_v1";
+
+  function getTodayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDaysISO(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function createInitialState() {
+    return {
+      lastActiveDate: getTodayISO(),
+      water: {
+        current: 2,
+        goal: 8
+      },
+      routines: [
+        { id: "r1", name: "فيتامين د3", time: "09:00", meal: "بعد الأكل", takenToday: false },
+        { id: "r2", name: "أوميجا 3", time: "14:00", meal: "بعد الأكل", takenToday: false }
+      ],
+      pharmacy: [
+        { id: "m1", name: "باراسيتامول 500 مجم", category: "مسكن", expiry: addDaysISO(180), location: "درج الغرفة الجاف", openedDate: "", openedDays: 0 },
+        { id: "m2", name: "فيتامين سي فوار", category: "فيتامين", expiry: addDaysISO(14), location: "خزانة المطبخ البعيدة عن البخار", openedDate: "", openedDays: 0 },
+        { id: "m3", name: "قطرة مرطبة للعين", category: "عناية", expiry: addDaysISO(120), location: "رف باب الثلاجة", openedDate: addDaysISO(-25), openedDays: 28 }
+      ],
+      timerMinutes: 45,
+      streak: { count: 1, completedToday: false },
+      history: {},
+      cart: [],
+      darkMode: false,
+      isPro: false,
+      activeProfile: "me",
+      profilesData: {
+        father: { routines: [], pharmacy: [] },
+        mother: { routines: [], pharmacy: [] },
+        child: { routines: [], pharmacy: [] },
+        other: { routines: [], pharmacy: [] }
+      }
+    };
+  }
+
+  let state = createInitialState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = { ...createInitialState(), ...parsed };
+        }
+      }
+    } catch (e) {
+      // في حال تعذر الوصول للتخزين المحلي، يستمر التطبيق بالعمل في الذاكرة
+    }
+    checkDailyReset();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // تجاهل أخطاء الحفظ في وضع التصفح المقيد
+    }
+  }
+
+  // إعادة ضبط تلقائية لحالة الماء والفيتامينات مع بداية يوم جديد
+  function checkDailyReset() {
+    const today = getTodayISO();
+    if (state.lastActiveDate !== today) {
+      const yesterday = addDaysISO(-1);
+      if (state.lastActiveDate === yesterday && state.streak && state.streak.completedToday) {
+        state.streak.count = (state.streak.count || 1) + 1;
+      } else {
+        state.streak = { count: 1, completedToday: false };
+      }
+      state.streak.completedToday = false;
+      state.lastActiveDate = today;
+      state.water.current = 0;
+      state.routines = state.routines.map(item => ({ ...item, takenToday: false }));
+      if (state.profilesData) {
+        ["father", "mother", "child", "other"].forEach(k => {
+          if (state.profilesData[k] && Array.isArray(state.profilesData[k].routines)) {
+            state.profilesData[k].routines = state.profilesData[k].routines.map(item => ({ ...item, takenToday: false }));
+          }
+        });
+      }
+      saveState();
+    }
+  }
+
+  /* =========================================================================
+     أدوات مساعدة للواجهة والإشعارات
+     ========================================================================= */
+  let toastTimeout = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function playChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.55);
+    } catch (e) {
+      // تجاهل إذا لم يسمح المتصفح بالصوت
+    }
+  }
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* =========================================================================
+     التنقل السفلي بين الأقسام الثلاثة
+     ========================================================================= */
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-target");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = document.getElementById(targetId);
+      if (panel) panel.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  /* =========================================================================
+     القسم الأول: يومي (المياه + الفيتامينات + مؤقت الجلوس)
+     ========================================================================= */
+  function renderWater() {
+    const goal = Math.max(1, Number(state.water.goal) || 8);
+    const current = Math.max(0, Number(state.water.current) || 0);
+    const pct = Math.min(100, Math.round((current / goal) * 100));
+
+    document.getElementById("waterCurrent").textContent = current;
+    document.getElementById("waterGoalDisplay").textContent = goal;
+    document.getElementById("waterGoalInput").value = goal;
+    document.getElementById("waterPercentBadge").textContent = `${pct}%`;
+    document.getElementById("waterProgressBar").style.width = `${pct}%`;
+    document.getElementById("waterProgressTrack").setAttribute("aria-valuenow", pct);
+
+    const tipIndex = current % WINTER_HYDRATION_TIPS.length;
+    document.getElementById("winterTipText").textContent = WINTER_HYDRATION_TIPS[tipIndex];
+    if (!state.history) state.history = {};
+    state.history[getTodayISO()] = pct;
+    saveState();
+    updateStreakStatus();
+    renderWeeklyChart();
+  }
+
+  document.getElementById("addWaterBtn").addEventListener("click", () => {
+    state.water.current += 1;
+    saveState();
+    renderWater();
+    if (state.water.current === state.water.goal) {
+      showToast("أحسنت! أتممت هدفك اليومي من شرب المياه 💧");
+    }
+  });
+
+  document.getElementById("subWaterBtn").addEventListener("click", () => {
+    if (state.water.current > 0) {
+      state.water.current -= 1;
+      saveState();
+      renderWater();
+    }
+  });
+
+  document.getElementById("resetWaterBtn").addEventListener("click", () => {
+    state.water.current = 0;
+    saveState();
+    renderWater();
+    showToast("تم تصفير عدّاد المياه");
+  });
+
+  document.getElementById("waterGoalInput").addEventListener("change", (e) => {
+    const val = Math.min(20, Math.max(1, parseInt(e.target.value, 10) || 8));
+    state.water.goal = val;
+    saveState();
+    renderWater();
+  });
+
+  // منبّه مواعيد الفيتامينات والأدوية
+  function renderRoutines() {
+    const container = document.getElementById("routineList");
+    const activeR = getActiveRoutines();
+    if (!activeR.length) {
+      container.innerHTML = `<div class="empty-state">لا توجد مواعيد مضافة بعد. أضف فيتاميناتك أو أدويتك اليومية بالأعلى.</div>`;
+      return;
+    }
+
+    const getPeriod = (t) => {
+      const h = parseInt((t || "09:00").split(":")[0], 10);
+      if (h >= 4 && h < 12) return "☀️ صباحاً";
+      if (h >= 12 && h < 18) return "🌤️ ظهراً";
+      return "🌙 مساءً";
+    };
+    const order = ["☀️ صباحاً", "🌤️ ظهراً", "🌙 مساءً"];
+    const sorted = [...activeR].sort((a, b) => a.time.localeCompare(b.time));
+    let htmlOut = "";
+    order.forEach(period => {
+      const items = sorted.filter(i => getPeriod(i.time) === period);
+      if (!items.length) return;
+      htmlOut += `<div class="period-group-title">${period}</div>`;
+      htmlOut += items.map(item => `
+        <div class="med-row ${item.takenToday ? "taken" : ""}">
+          <div class="med-info">
+            <p class="med-name">${escapeHTML(item.name)}</p>
+            <div class="med-meta">⏰ ${escapeHTML(item.time)} &nbsp;•&nbsp; <span class="badge badge-cat">${escapeHTML(item.meal || "أي وقت")}</span>${(typeof item.pillsLeft === "number") ? (item.pillsLeft <= 5 ? ` <span class="badge badge-soon">⚠️ متبقي ${item.pillsLeft} قرص</span>` : ` <span class="badge badge-valid">متبقي ${item.pillsLeft} قرص</span>`) : ""}</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn-take" data-action="toggle-routine" data-id="${escapeHTML(item.id)}">
+              ${item.takenToday ? "✓ تم الأخذ" : "تم الأخذ"}
+            </button>
+            <button type="button" class="btn-del" data-action="delete-routine" data-id="${escapeHTML(item.id)}" title="حذف">✕</button>
+          </div>
+        </div>
+      `).join("");
+    });
+    container.innerHTML = htmlOut;
+    updateStreakStatus();
+  }
+
+  document.getElementById("routineForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById("routineName");
+    const timeInput = document.getElementById("routineTime");
+    const name = nameInput.value.trim();
+    const time = timeInput.value || "09:00";
+    const meal = document.getElementById("routineMeal").value || "أي وقت";
+    const pillsRaw = document.getElementById("routinePills").value.trim();
+    const pillsLeft = pillsRaw !== "" ? Math.max(0, parseInt(pillsRaw, 10) || 0) : null;
+    if (!name) return;
+
+    const activeR = getActiveRoutines();
+    if (!state.isPro && activeR.length >= PRO_CONFIG.freeRoutineLimit) {
+      openProModal(`وصلت للحد المجاني (${PRO_CONFIG.freeRoutineLimit} مواعيد). فعّل Pro لإضافة مواعيد غير محدودة:`);
+      return;
+    }
+    const newItem = {
+      id: "r_" + Date.now(),
+      name,
+      time,
+      meal,
+      takenToday: false
+    };
+    if (pillsLeft !== null) newItem.pillsLeft = pillsLeft;
+    activeR.push(newItem);
+    document.getElementById("routinePills").value = "";
+    saveState();
+    renderRoutines();
+    nameInput.value = "";
+    showToast("تمت إضافة الموعد لمتابعتك اليومية");
+  });
+
+  document.getElementById("routineList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-id");
+    const action = btn.getAttribute("data-action");
+
+    if (action === "toggle-routine") {
+      setActiveRoutines(getActiveRoutines().map(item => {
+        if (item.id !== id) return item;
+        const nextTaken = !item.takenToday;
+        const updated = { ...item, takenToday: nextTaken };
+        if (typeof updated.pillsLeft === "number") {
+          updated.pillsLeft = nextTaken ? Math.max(0, updated.pillsLeft - 1) : updated.pillsLeft + 1;
+          if (nextTaken && updated.pillsLeft <= 5) {
+            showToast(`⚠️ تنبيه: متبقي ${updated.pillsLeft} قرص فقط من ${updated.name}`);
+          }
+        }
+        return updated;
+      }));
+      saveState();
+      renderRoutines();
+    } else if (action === "delete-routine") {
+      setActiveRoutines(getActiveRoutines().filter(item => item.id !== id));
+      saveState();
+      renderRoutines();
+      showToast("تم حذف الموعد");
+    }
+  });
+
+  // مؤقت الجلوس وصحة العمود الفقري
+  let timerSecondsLeft = state.timerMinutes * 60;
+  let timerInterval = null;
+  let timerRunning = false;
+
+  function renderTimer() {
+    const mins = String(Math.floor(timerSecondsLeft / 60)).padStart(2, "0");
+    const secs = String(timerSecondsLeft % 60).padStart(2, "0");
+    document.getElementById("timerDigits").textContent = `${mins}:${secs}`;
+    document.getElementById("timerToggleBtn").textContent = timerRunning ? "إيقاف مؤقت" : "بدء المؤقت";
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timerRunning = false;
+    renderTimer();
+  }
+
+  document.getElementById("timerPresets").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn[data-minutes]");
+    if (!btn) return;
+    const mins = parseInt(btn.getAttribute("data-minutes"), 10) || 45;
+    state.timerMinutes = mins;
+    saveState();
+
+    document.querySelectorAll("#timerPresets .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    stopTimer();
+    timerSecondsLeft = mins * 60;
+    document.getElementById("timerStatus").textContent = `تم ضبط المؤقت على ${mins} دقيقة`;
+    renderTimer();
+  });
+
+  document.getElementById("timerToggleBtn").addEventListener("click", () => {
+    if (timerRunning) {
+      stopTimer();
+      document.getElementById("timerStatus").textContent = "المؤقت متوقف مؤقتاً";
+      return;
+    }
+
+    if (timerSecondsLeft <= 0) {
+      timerSecondsLeft = state.timerMinutes * 60;
+    }
+
+    timerRunning = true;
+    document.getElementById("timerStatus").textContent = "المؤقت يعمل — تذكّر فرد ظهرك بانتظام";
+    renderTimer();
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      timerSecondsLeft -= 1;
+      if (timerSecondsLeft <= 0) {
+        timerSecondsLeft = 0;
+        stopTimer();
+        playChime();
+        document.getElementById("timerStatus").textContent = "حانت لحظة الحركة! قف وافرد ظهرك لدقيقة واحدة";
+        showToast("⏰ وقت الراحة! قف وافرد ظهرك وتحرك لدقيقة");
+        sendBrowserNotification("فارما كود — وقت الراحة", "قف وافرد ظهرك وتحرك لمدة دقيقة واحدة");
+      } else {
+        renderTimer();
+      }
+    }, 1000);
+  });
+
+  document.getElementById("timerResetBtn").addEventListener("click", () => {
+    stopTimer();
+    timerSecondsLeft = state.timerMinutes * 60;
+    document.getElementById("timerStatus").textContent = "جاهز للبدء — حافظ على استقامة ظهرك";
+    renderTimer();
+  });
+
+  /* =========================================================================
+     القسم الثاني: صيدلية البيت (السجل + تنبيه الصلاحية)
+     ========================================================================= */
+  let activePharmacyFilter = "الكل";
+
+  function getExpiryStatus(med) {
+    const today = new Date(getTodayISO() + "T00:00:00");
+    const exp = new Date(med.expiry + "T00:00:00");
+    let diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+    let paoNote = "";
+
+    if (med.openedDate && Number(med.openedDays) > 0) {
+      const opened = new Date(med.openedDate + "T00:00:00");
+      const paoExp = new Date(opened);
+      paoExp.setDate(paoExp.getDate() + Number(med.openedDays));
+      const paoDiff = Math.ceil((paoExp - today) / (1000 * 60 * 60 * 24));
+      if (paoDiff < diffDays) diffDays = paoDiff;
+      paoNote = paoDiff < 0 ? "انتهت صلاحية الفتح" : `بعد الفتح: متبقي ${paoDiff} يوم`;
+    }
+
+    if (diffDays < 0) {
+      return { key: "expired", label: "منتهي الصلاحية", badgeClass: "badge-expired", itemClass: "status-expired", diffDays, paoNote };
+    }
+    if (diffDays <= 30) {
+      return { key: "soon", label: `ينتهي خلال ${diffDays} يوم`, badgeClass: "badge-soon", itemClass: "status-soon", diffDays, paoNote };
+    }
+    return { key: "valid", label: "صالح", badgeClass: "badge-valid", itemClass: "status-valid", diffDays, paoNote };
+  }
+
+  function renderPharmacy() {
+    let validCount = 0;
+    let soonCount = 0;
+    let expiredCount = 0;
+
+    const activeP = getActivePharmacy();
+    activeP.forEach(med => {
+      const st = getExpiryStatus(med);
+      if (st.key === "valid") validCount++;
+      else if (st.key === "soon") soonCount++;
+      else expiredCount++;
+    });
+
+    document.getElementById("countValid").textContent = validCount;
+    document.getElementById("countSoon").textContent = soonCount;
+    document.getElementById("countExpired").textContent = expiredCount;
+
+    const listEl = document.getElementById("pharmacyList");
+    const filtered = activePharmacyFilter === "الكل"
+      ? activeP
+      : activeP.filter(m => m.category === activePharmacyFilter);
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state">لا توجد أدوية مسجلة في هذه الفئة.</div>`;
+      return;
+    }
+
+    const sorted = [...filtered].sort((a, b) => a.expiry.localeCompare(b.expiry));
+    listEl.innerHTML = sorted.map(med => {
+      const st = getExpiryStatus(med);
+      return `
+        <div class="pharmacy-item ${st.itemClass}">
+          <div class="med-info">
+            <p class="med-name">${escapeHTML(med.name)}</p>
+            <div style="margin:4px 0;">
+              <span class="badge badge-cat">${escapeHTML(med.category)}</span>
+              <span class="badge ${st.badgeClass}">${escapeHTML(st.label)}</span>
+            </div>
+            <div class="med-meta">📅 الصلاحية: ${escapeHTML(med.expiry)} &nbsp;|&nbsp; 📍 ${escapeHTML(med.location)}${st.paoNote ? `<br>⏱️ ${escapeHTML(st.paoNote)}` : ""}</div>
+          </div>
+          <button type="button" class="btn-del" data-delete-med="${escapeHTML(med.id)}" title="حذف الدواء">✕</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("pharmacyForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("medName").value.trim();
+    const category = document.getElementById("medCategory").value;
+    const expiry = document.getElementById("medExpiry").value;
+    const location = document.getElementById("medLocation").value.trim();
+    const openedDate = document.getElementById("medOpenedDate").value || "";
+    const openedDays = parseInt(document.getElementById("medOpenedDays").value, 10) || 0;
+    if (!name || !expiry || !location) return;
+
+    const activeP = getActivePharmacy();
+    if (!state.isPro && activeP.length >= PRO_CONFIG.freePharmacyLimit) {
+      openProModal(`وصلت للحد المجاني (${PRO_CONFIG.freePharmacyLimit} أدوية). فعّل Pro لتسجيل أدوية غير محدودة:`);
+      return;
+    }
+    activeP.push({
+      id: "m_" + Date.now(),
+      name,
+      category,
+      expiry,
+      location,
+      openedDate,
+      openedDays
+    });
+    saveState();
+    renderPharmacy();
+    e.target.reset();
+    showToast("تمت إضافة الدواء إلى صيدلية البيت");
+  });
+
+  document.getElementById("pharmacyFilterBar").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn[data-filter]");
+    if (!btn) return;
+    activePharmacyFilter = btn.getAttribute("data-filter");
+    document.querySelectorAll("#pharmacyFilterBar .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderPharmacy();
+  });
+
+  document.getElementById("pharmacyList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-delete-med]");
+    if (!btn) return;
+    const id = btn.getAttribute("data-delete-med");
+    setActivePharmacy(getActivePharmacy().filter(m => m.id !== id));
+    saveState();
+    renderPharmacy();
+    showToast("تم حذف الدواء من السجل");
+  });
+
+  /* =========================================================================
+     القسم الثالث: فك الشفرة (البطاقات المعرفية + الترشيحات الاقتصادية)
+     ========================================================================= */
+  let activeDecodeCategory = "الكل";
+  let activeStoreCategory = "الكل";
+
+  function renderDecodeLibrary() {
+    const kContainer = document.getElementById("knowledgeContainer");
+    const aContainer = document.getElementById("affiliateContainer");
+
+    const filteredCards = activeDecodeCategory === "الكل"
+      ? YOUTUBE_CARDS
+      : YOUTUBE_CARDS.filter(c => c.category === activeDecodeCategory);
+
+    kContainer.innerHTML = filteredCards.map(card => `
+      <article class="knowledge-card">
+        <span class="k-cat">${escapeHTML(card.category)}</span>
+        <h3 class="k-title">${escapeHTML(card.title)}</h3>
+        <ul class="k-lines">
+          ${card.lines.map(line => `<li>${escapeHTML(line)}</li>`).join("")}
+        </ul>
+        <a href="${escapeHTML(card.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+          ▶ شاهد الشرح الكرتوني في 30 ثانية
+        </a>
+      </article>
+    `).join("");
+
+    const productsToShow = activeStoreCategory === "الكل"
+      ? AFFILIATE_PRODUCTS
+      : AFFILIATE_PRODUCTS.filter(p => p.storeCategory === activeStoreCategory);
+
+    aContainer.innerHTML = productsToShow.map(prod => {
+      const waMsg = encodeURIComponent(`مرحباً فارما كود، أريد الاستفسار عن طلب: ${prod.name}`);
+      const waUrl = `https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${waMsg}`;
+      return `
+        <div class="store-card">
+          <div class="store-head">
+            <div class="store-thumb" aria-hidden="true">${prod.emoji || "🛍️"}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="product-top">
+                <h3 class="product-name">${escapeHTML(prod.name)}</h3>
+                <span class="price-pill">${escapeHTML(prod.priceLabel)}</span>
+              </div>
+              <p class="product-desc" style="margin-bottom:0;">${escapeHTML(prod.description)}</p>
+            </div>
+          </div>
+          <div class="store-actions" style="grid-template-columns:1fr 1fr auto;">
+            <a href="${escapeHTML(buildAffiliateUrl(prod.affiliateUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              أمازون ↗
+            </a>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+              واتساب 💬
+            </a>
+            <button type="button" class="btn btn-primary btn-sm" data-add-cart="${escapeHTML(prod.id)}" title="إضافة للسلة">+ سلة</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("storeFilterBar").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn[data-scat]");
+    if (!btn) return;
+    activeStoreCategory = btn.getAttribute("data-scat");
+    document.querySelectorAll("#storeFilterBar .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDecodeLibrary();
+  });
+
+  document.getElementById("openStoreQuickBtn").addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    const decodeNav = document.querySelector('.nav-btn[data-target="tab-decode"]');
+    const decodePanel = document.getElementById("tab-decode");
+    if (decodeNav) decodeNav.classList.add("active");
+    if (decodePanel) decodePanel.classList.add("active");
+    const storeEl = document.getElementById("storeSection");
+    if (storeEl) {
+      setTimeout(() => storeEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    }
+  });
+
+  document.getElementById("decodeFilterBar").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn[data-kcat]");
+    if (!btn) return;
+    activeDecodeCategory = btn.getAttribute("data-kcat");
+    document.querySelectorAll("#decodeFilterBar .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDecodeLibrary();
+    if (state.trialEndsAt && getTodayISO() > state.trialEndsAt && state.trialUsed) { state.isPro = false; saveState(); }
+    applyDarkMode();
+    updateProUI();
+    renderInteraction("iron");
+    updateStreakStatus();
+    renderWeeklyChart();
+    renderQuiz();
+    renderCart();
+  });
+
+  /* =========================================================================
+     نافذة تعليمات PWA وتهيئة التطبيق
+     ========================================================================= */
+  document.getElementById("pwaInfoBtn").addEventListener("click", () => {
+    document.getElementById("pwaModal").classList.add("open");
+  });
+
+  document.getElementById("closePwaModal").addEventListener("click", () => {
+    document.getElementById("pwaModal").classList.remove("open");
+  });
+
+  document.getElementById("pwaModal").addEventListener("click", (e) => {
+    if (e.target.id === "pwaModal") {
+      document.getElementById("pwaModal").classList.remove("open");
+    }
+  });
+
+  function updateStreakStatus() {
+    if (!state.streak) state.streak = { count: 1, completedToday: false };
+    const waterDone = state.water.current >= (state.water.goal || 8);
+    const routineDone = state.routines.some(r => r.takenToday);
+    if ((waterDone || routineDone) && !state.streak.completedToday) {
+      state.streak.completedToday = true;
+      saveState();
+    }
+    document.getElementById("streakCount").textContent = state.streak.count || 1;
+    document.getElementById("streakSubtitle").textContent = state.streak.completedToday
+      ? "ممتاز! تم احتساب إنجاز اليوم في سلسلتك"
+      : "أكمل هدف المياه أو جرعاتك لتحافظ على سلسلتك";
+  }
+
+  document.getElementById("shareProgressBtn").addEventListener("click", () => {
+    const takenCount = state.routines.filter(r => r.takenToday).length;
+    const text = `💧 إنجازي اليوم في تطبيق فارما كود:\n- شربت ${state.water.current} من ${state.water.goal} أكواب مياه\n- التزمت بـ ${takenCount} من جرعاتي اليومية\n🔥 سلسلة الالتزام: ${state.streak ? state.streak.count : 1} يوم\nجرّب التطبيق مجاناً: https://pharma-code-app.netlify.app/ | @Pharma_Code_1`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("تم نسخ ملخص إنجازك لمشاركته على واتساب!");
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("تم نسخ ملخص إنجازك لمشاركته على واتساب!");
+    } catch (e) {
+      showToast("يمكنك مشاركة إنجازك: " + state.water.current + " أكواب اليوم");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function sendBrowserNotification(title, body) {
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("enableNotifBtn").addEventListener("click", () => {
+    try {
+      if (!("Notification" in window)) {
+        showToast("المتصفح لا يدعم الإشعارات، سيعمل التنبيه الصوتي داخل التطبيق.");
+        return;
+      }
+      if (Notification.permission === "granted") {
+        showToast("الإشعارات مفعّلة بالفعل 🔔");
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          showToast("تم تفعيل إشعارات المتصفح بنجاح 🔔");
+        } else {
+          showToast("لم يتم السماح بالإشعارات؛ سيعمل التنبيه الصوتي داخل التطبيق.");
+        }
+      });
+    } catch (e) {
+      showToast("سيعمل التنبيه الصوتي والمرئي داخل التطبيق.");
+    }
+  });
+
+  function renderInteraction(key) {
+    const item = FOOD_DRUG_INTERACTIONS[key] || FOOD_DRUG_INTERACTIONS.iron;
+    document.getElementById("interactionResult").innerHTML = `
+      <strong>${escapeHTML(item.title)}</strong>
+      <span>${escapeHTML(item.tip)}</span>
+    `;
+  }
+
+  document.getElementById("interactionPills").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn[data-inter]");
+    if (!btn) return;
+    const key = btn.getAttribute("data-inter");
+    if ((key === "thyroid" || key === "bp") && !state.isPro) {
+      openProModal("موسوعة التفاعلات الموسّعة (أدوية الغدة والضغط) متاحة في باقة Pro:");
+      return;
+    }
+    document.querySelectorAll("#interactionPills .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderInteraction(btn.getAttribute("data-inter"));
+  });
+
+  // تقرير التزام آخر 7 أيام
+  function renderWeeklyChart() {
+    const chartEl = document.getElementById("weeklyChart");
+    if (!chartEl) return;
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const iso = addDaysISO(-i);
+      const d = new Date(iso + "T00:00:00");
+      let lbl = iso.slice(5);
+      try { lbl = d.toLocaleDateString("ar-EG", { weekday: "short" }); } catch (e) {}
+      const pct = (state.history && typeof state.history[iso] === "number") ? state.history[iso] : 0;
+      days.push({ lbl, pct });
+    }
+    chartEl.innerHTML = days.map(day => `
+      <div class="week-col">
+        <div class="week-bar-wrap" title="${day.pct}%">
+          <div class="week-bar-fill" style="height:${Math.max(4, day.pct)}%;"></div>
+        </div>
+        <span class="week-lbl">${escapeHTML(day.lbl)}</span>
+      </div>
+    `).join("");
+  }
+
+  // كويز 30 ثانية
+  let currentQuizIndex = 0;
+  let quizAnswered = false;
+
+  function renderQuiz() {
+    const item = QUIZ_QUESTIONS[currentQuizIndex % QUIZ_QUESTIONS.length];
+    quizAnswered = false;
+    document.getElementById("quizProgress").textContent = `سؤال ${(currentQuizIndex % QUIZ_QUESTIONS.length) + 1} من ${QUIZ_QUESTIONS.length}`;
+    document.getElementById("quizQuestion").textContent = item.q;
+    document.getElementById("quizFeedback").style.display = "none";
+    document.getElementById("quizOptions").innerHTML = item.options.map((opt, idx) => `
+      <button type="button" class="quiz-opt" data-qopt="${idx}">${escapeHTML(opt)}</button>
+    `).join("");
+  }
+
+  document.getElementById("quizOptions").addEventListener("click", (e) => {
+    const btn = e.target.closest(".quiz-opt[data-qopt]");
+    if (!btn || quizAnswered) return;
+    quizAnswered = true;
+    const chosen = parseInt(btn.getAttribute("data-qopt"), 10);
+    const item = QUIZ_QUESTIONS[currentQuizIndex % QUIZ_QUESTIONS.length];
+    document.querySelectorAll("#quizOptions .quiz-opt").forEach((b, idx) => {
+      if (idx === item.correctIndex) b.classList.add("correct");
+      else if (idx === chosen) b.classList.add("wrong");
+    });
+    const fb = document.getElementById("quizFeedback");
+    fb.style.display = "block";
+    fb.innerHTML = `
+      <strong>${chosen === item.correctIndex ? "✅ إجابة صحيحة!" : "❌ المعلومة الصحيحة:"}</strong>
+      <span>${escapeHTML(item.explain)}</span>
+      <div style="margin-top:8px;">
+        <a href="${escapeHTML(item.videoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-youtube btn-sm">▶ شاهد الشرح على القناة</a>
+      </div>
+    `;
+  });
+
+  document.getElementById("nextQuizBtn").addEventListener("click", () => {
+    currentQuizIndex = (currentQuizIndex + 1) % QUIZ_QUESTIONS.length;
+    renderQuiz();
+  });
+
+  // سلة طلبات المتجر المجمّعة
+  function renderCart() {
+    if (!Array.isArray(state.cart)) state.cart = [];
+    const box = document.getElementById("storeCartBox");
+    if (!state.cart.length) {
+      box.style.display = "none";
+      return;
+    }
+    box.style.display = "block";
+    document.getElementById("cartCount").textContent = state.cart.length;
+    document.getElementById("cartItemsWrap").innerHTML = state.cart.map((prodId, idx) => {
+      const p = AFFILIATE_PRODUCTS.find(x => x.id === prodId);
+      if (!p) return "";
+      return `<span class="cart-item-chip">${escapeHTML(p.name)} <button type="button" data-rm-cart="${idx}" style="border:none;background:none;color:inherit;cursor:pointer;font-weight:800;">✕</button></span>`;
+    }).join("");
+    const names = state.cart.map(id => {
+      const p = AFFILIATE_PRODUCTS.find(x => x.id === id);
+      return p ? `- ${p.name}` : "";
+    }).filter(Boolean).join("\n");
+    const msg = encodeURIComponent(`مرحباً فارما كود، أريد طلب هذه المنتجات:\n${names}`);
+    document.getElementById("cartWhatsappBtn").href = `https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${msg}`;
+  }
+
+  document.getElementById("affiliateContainer").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-add-cart]");
+    if (!btn) return;
+    const pid = btn.getAttribute("data-add-cart");
+    if (!Array.isArray(state.cart)) state.cart = [];
+    state.cart.push(pid);
+    saveState();
+    renderCart();
+    showToast("تمت إضافة المنتج إلى سلة الطلبات 🛒");
+  });
+
+  document.getElementById("cartItemsWrap").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-rm-cart]");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-rm-cart"), 10);
+    state.cart.splice(idx, 1);
+    saveState();
+    renderCart();
+  });
+
+  document.getElementById("clearCartBtn").addEventListener("click", () => {
+    state.cart = [];
+    saveState();
+    renderCart();
+  });
+
+  // الوضع الليلي
+  function applyDarkMode() {
+    document.body.classList.toggle("dark", Boolean(state.darkMode));
+    document.getElementById("darkModeBtn").textContent = state.darkMode ? "☀️" : "🌙";
+  }
+
+  document.getElementById("darkModeBtn").addEventListener("click", () => {
+    state.darkMode = !state.darkMode;
+    saveState();
+    applyDarkMode();
+  });
+
+  // النسخ الاحتياطي والاستعادة
+  document.getElementById("backupModalBtn").addEventListener("click", () => {
+    document.getElementById("backupModal").classList.add("open");
+  });
+
+  document.getElementById("closeBackupModal").addEventListener("click", () => {
+    document.getElementById("backupModal").classList.remove("open");
+  });
+
+  document.getElementById("backupModal").addEventListener("click", (e) => {
+    if (e.target.id === "backupModal") document.getElementById("backupModal").classList.remove("open");
+  });
+
+  document.getElementById("exportDataBtn").addEventListener("click", () => {
+    try {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pharma-code-backup-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية بنجاح 💾");
+    } catch (e) {
+      showToast("تعذر التصدير في هذا المتصفح");
+    }
+  });
+
+  document.getElementById("importFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (parsed && typeof parsed === "object" && parsed.water) {
+          state = { ...createInitialState(), ...parsed };
+          saveState();
+          applyDarkMode();
+          renderWater();
+          renderRoutines();
+          renderPharmacy();
+          renderCart();
+          document.getElementById("backupModal").classList.remove("open");
+          showToast("تمت استعادة بياناتك بنجاح ✅");
+        } else {
+          showToast("ملف النسخة الاحتياطية غير صالح");
+        }
+      } catch (err) {
+        showToast("تعذر قراءة الملف");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  function openProModal(reason) {
+    if (reason) {
+      document.getElementById("proPriceText").textContent = reason;
+    } else {
+      document.getElementById("proPriceText").textContent = PRO_CONFIG.priceLabel;
+    }
+    const msg = encodeURIComponent("مرحباً فارما كود، أريد الاشتراك وتفعيل باقة Pharma Code Pro");
+    document.getElementById("proWhatsappBtn").href = `https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${msg}`;
+    document.getElementById("proModal").classList.add("open");
+  }
+
+  function updateProUI() {
+    const isPro = Boolean(state.isPro);
+    const hdrBtn = document.getElementById("proHeaderBtn");
+    hdrBtn.textContent = isPro ? "👑 PRO مفعّل" : "👑 ترقية";
+    hdrBtn.classList.toggle("active-pro", isPro);
+
+    document.getElementById("proStatusBadge").textContent = isPro ? "مفعّل (Pro)" : "النسخة المجانية";
+    document.getElementById("deactivateProBtn").style.display = isPro ? "block" : "none";
+
+    // تحديث أزرار ملف الأسرة
+    const bar = document.getElementById("familyProfileBar");
+    if (bar) {
+      const pBtns = bar.querySelectorAll(".pill-btn");
+      pBtns.forEach(b => {
+        const p = b.getAttribute("data-profile");
+        b.classList.toggle("active", p === (state.activeProfile || "me"));
+        if (p === "father") b.textContent = isPro ? "👨 الأب" : "👨 الأب 🔒";
+        if (p === "mother") b.textContent = isPro ? "👩 الأم" : "👩 الأم 🔒";
+        if (p === "child") b.textContent = isPro ? "🧒 الطفل" : "🧒 الطفل 🔒";
+        if (p === "other") b.textContent = isPro ? "➕ فرد آخر" : "➕ فرد آخر 🔒";
+      });
+    }
+  }
+
+  function getActiveRoutines() {
+    const p = state.activeProfile || "me";
+    if (p === "me") return state.routines;
+    if (!state.profilesData) state.profilesData = { parents: { routines: [], pharmacy: [] }, child: { routines: [], pharmacy: [] } };
+    if (!state.profilesData[p]) state.profilesData[p] = { routines: [], pharmacy: [] };
+    return state.profilesData[p].routines;
+  }
+
+  function setActiveRoutines(arr) {
+    const p = state.activeProfile || "me";
+    if (p === "me") state.routines = arr;
+    else state.profilesData[p].routines = arr;
+  }
+
+  function getActivePharmacy() {
+    const p = state.activeProfile || "me";
+    if (p === "me") return state.pharmacy;
+    if (!state.profilesData) state.profilesData = { parents: { routines: [], pharmacy: [] }, child: { routines: [], pharmacy: [] } };
+    if (!state.profilesData[p]) state.profilesData[p] = { routines: [], pharmacy: [] };
+    return state.profilesData[p].pharmacy;
+  }
+
+  function setActivePharmacy(arr) {
+    const p = state.activeProfile || "me";
+    if (p === "me") state.pharmacy = arr;
+    else state.profilesData[p].pharmacy = arr;
+  }
+
+  document.getElementById("proHeaderBtn").addEventListener("click", () => openProModal());
+  document.getElementById("closeProModal").addEventListener("click", () => document.getElementById("proModal").classList.remove("open"));
+
+  document.getElementById("copyInstapayBtn").addEventListener("click", () => {
+    const num = PRO_CONFIG.instapay;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(() => {
+        showToast("تم نسخ رقم InstaPay بنجاح — يمكنك التحويل الآن ✅");
+      }).catch(() => fallbackCopy(num));
+    } else {
+      fallbackCopy(num);
+    }
+  });
+
+  document.getElementById("startFreeTrialBtn").addEventListener("click", () => {
+    if (state.trialUsed && !state.isPro) {
+      showToast("تم استخدام التجربة المجانية من قبل — تواصل عبر واتساب للتفعيل");
+      return;
+    }
+    state.isPro = true;
+    state.trialUsed = true;
+    state.trialEndsAt = addDaysISO(3);
+    saveState();
+    updateProUI();
+    document.getElementById("proModal").classList.remove("open");
+    showToast("🎁 تم تفعيل تجربة Pro المجانية لمدة 3 أيام!");
+  });
+  document.getElementById("proModal").addEventListener("click", (e) => {
+    if (e.target.id === "proModal") document.getElementById("proModal").classList.remove("open");
+  });
+
+  document.getElementById("activateProBtn").addEventListener("click", () => {
+    const code = document.getElementById("proKeyInput").value.trim().toUpperCase();
+    if (!code) {
+      showToast("أدخل كود التفعيل أولاً");
+      return;
+    }
+    if (PRO_CONFIG.validKeys.includes(code)) {
+      state.isPro = true;
+      saveState();
+      updateProUI();
+      document.getElementById("proKeyInput").value = "";
+      document.getElementById("proModal").classList.remove("open");
+      showToast("🎉 تم تفعيل باقة فارما كود برو بنجاح!");
+    } else {
+      showToast("كود التفعيل غير صحيح — جرّب: PHARMA-PRO-2026");
+    }
+  });
+
+  document.getElementById("deactivateProBtn").addEventListener("click", () => {
+    state.isPro = false;
+    state.activeProfile = "me";
+    saveState();
+    updateProUI();
+    renderRoutines();
+    renderPharmacy();
+    document.getElementById("proModal").classList.remove("open");
+    showToast("تم التبديل للنسخة المجانية");
+  });
+
+  document.getElementById("familyProfileBar").addEventListener("click", (e) => {
+    const btn = e.target.closest(".pill-btn[data-profile]");
+    if (!btn) return;
+    const p = btn.getAttribute("data-profile");
+    if (p !== "me" && !state.isPro) {
+      openProModal("ميزة ملف الأسرة (الوالدين / الأطفال) متاحة في باقة Pro:");
+      return;
+    }
+    state.activeProfile = p;
+    saveState();
+    updateProUI();
+    renderRoutines();
+    renderPharmacy();
+    showToast("تم التبديل إلى ملف: " + btn.textContent.replace("🔒", "").trim());
+  });
+
+  document.getElementById("exportPdfBtn").addEventListener("click", () => {
+    if (!state.isPro) {
+      openProModal("تصدير تقرير PDF للطباعة ومشاركته مع الطبيب متاح في باقة Pro:");
+      return;
+    }
+    window.print();
+  });
+
+  // =========================================================================
+  // المسح الذكي للروشتة وعلبة الدواء (تعبئة تلقائية مباشرة بدون شات)
+  // =========================================================================
+  const GEMINI_KEY_STORAGE = "pharma_code_gemini_key";
+  let pendingScanItems = [];
+
+  function openScanKeySettings(msg) {
+    document.getElementById("scanModal").classList.add("open");
+    document.getElementById("scanKeyPanel").style.display = "block";
+    document.getElementById("scanPreviewImg").style.display = "none";
+    document.getElementById("scanResultsList").innerHTML = "";
+    document.getElementById("scanActionsRow").style.display = "none";
+    document.getElementById("scanStatusMsg").textContent = msg || "أضف مفتاح Gemini API مرة واحدة لتفعيل قراءة الصور تلقائياً.";
+    try { document.getElementById("geminiKeyInput").value = localStorage.getItem(GEMINI_KEY_STORAGE) || ""; } catch (e) {}
+  }
+
+  function renderScanItems() {
+    const listEl = document.getElementById("scanResultsList");
+    const actionsRow = document.getElementById("scanActionsRow");
+    if (!pendingScanItems.length) {
+      listEl.innerHTML = "";
+      actionsRow.style.display = "none";
+      return;
+    }
+    actionsRow.style.display = "flex";
+    listEl.innerHTML = pendingScanItems.map((item, idx) => `
+      <div class="scan-item-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="font-size:0.8rem; color:var(--primary-dark);">دواء #${idx + 1}</strong>
+          <button type="button" class="btn-del" data-rm-scan="${idx}" title="إزالة">✕</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:0;">
+          <div class="input-group form-full">
+            <label>اسم الدواء</label>
+            <input type="text" class="form-control" data-scan-field="name" data-scan-idx="${idx}" value="${escapeHTML(item.name || "")}" placeholder="اسم الدواء" />
+          </div>
+          <div class="input-group">
+            <label>الفئة</label>
+            <select class="form-control" data-scan-field="category" data-scan-idx="${idx}">
+              ${["مسكن", "فيتامين", "برد", "عناية"].map(cat => `<option value="${cat}" ${item.category === cat ? "selected" : ""}>${cat}</option>`).join("")}
+            </select>
+          </div>
+          <div class="input-group">
+            <label>الوقت اليومي</label>
+            <input type="time" class="form-control" data-scan-field="time" data-scan-idx="${idx}" value="${escapeHTML(item.time || "09:00")}" />
+          </div>
+          <div class="input-group">
+            <label>العلاقة بالأكل</label>
+            <select class="form-control" data-scan-field="meal" data-scan-idx="${idx}">
+              ${["بعد الأكل", "قبل الأكل", "على الريق", "أي وقت"].map(m => `<option value="${m}" ${item.meal === m ? "selected" : ""}>${m}</option>`).join("")}
+            </select>
+          </div>
+          <div class="input-group">
+            <label>انتهاء الصلاحية</label>
+            <input type="date" class="form-control" data-scan-field="expiry" data-scan-idx="${idx}" value="${escapeHTML(item.expiry || addDaysISO(180))}" />
+          </div>
+          <div class="input-group form-full">
+            <label>مكان الحفظ</label>
+            <input type="text" class="form-control" data-scan-field="location" data-scan-idx="${idx}" value="${escapeHTML(item.location || "درج الغرفة الجاف")}" />
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function parseExpiryFromText(raw) {
+    // 1) YYYY-MM-DD or YYYY/MM/DD
+    let m = raw.match(/(20\d{2})[-\/.](0[1-9]|1[0-2])[-\/.](0[1-9]|[12]\d|3[01])/);
+    if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    // 2) MM/YYYY or MM-YYYY
+    m = raw.match(/(0[1-9]|1[0-2])[-\/.](20\d{2})/);
+    if (m) return `${m[2]}-${m[1]}-28`;
+    // 3) YYYY/MM
+    m = raw.match(/(20\d{2})[-\/.](0[1-9]|1[0-2])/);
+    if (m) return `${m[1]}-${m[2]}-28`;
+    // 4) MM/YY (after EXP if possible)
+    m = raw.match(/(?:EXP|EX|E|صلاحية)?[^\d]{0,6}(0[1-9]|1[0-2])[-\/.](\d{2})(?!\d)/i);
+    if (m) {
+      const yy = parseInt(m[2], 10);
+      if (yy >= 24 && yy <= 40) return `20${m[2]}-${m[1]}-28`;
+    }
+    return addDaysISO(180);
+  }
+
+  function guessCategoryAndLocation(text) {
+    const low = text.toLowerCase();
+    let category = "عناية";
+    let location = "درج الغرفة الجاف";
+    if (/panadol|paracetamol|brufen|ibuprofen|cataflam|voltaren|ketofan|aspirin|مسكن|صداع/.test(low)) category = "مسكن";
+    else if (/vitamin|omega|zinc|iron|calcium|centrum|فيتامين|حديد|أوميجا|كالسيوم/.test(low)) category = "فيتامين";
+    else if (/cold|flu|congestal|comtrex|otrivin|syrup|cough|برد|انفلونزا|كحة/.test(low)) category = "برد";
+
+    if (/drop|eye|قطرة|عين|syrup|شراب/.test(low)) location = "مكان بارد / باب الثلاجة";
+    return { category, location };
+  }
+
+  function extractDrugName(raw) {
+    const skip = /(exp|mfg|batch|lot|bn|tablets|capsules|mg|ml|oral|keep|out of reach|store|below|°c|20\d{2}|www\.|http)/i;
+    const lines = raw.split(/\r?\n/).map(l => l.replace(/[^a-zA-Z0-9\u0600-\u06FF\s\-]/g, " ").replace(/\s+/g, " ").trim());
+    for (const line of lines) {
+      if (line.length >= 3 && line.length <= 42 && !skip.test(line) && /[a-zA-Z\u0600-\u06FF]{3,}/.test(line)) {
+        return line;
+      }
+    }
+    return "";
+  }
+
+  async function runDirectOcrScan(dataUrl) {
+    const statusEl = document.getElementById("scanStatusMsg");
+    document.getElementById("scanResultsList").innerHTML = "";
+    document.getElementById("scanActionsRow").style.display = "none";
+
+    if (!window.Tesseract) {
+      statusEl.textContent = "⏳ جاري تجهيز محرك قراءة الصور لأول مرة...";
+      try {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+          setTimeout(() => reject(new Error("timeout")), 12000);
+        });
+      } catch (e) {
+        pendingScanItems = [{ name: "", category: "عناية", time: "09:00", meal: "بعد الأكل", expiry: addDaysISO(180), location: "درج الغرفة الجاف" }];
+        statusEl.textContent = "تعذر تحميل محرك القراءة (تأكد من الإنترنت)، أو أدخل البيانات بالأسفل:";
+        renderScanItems();
+        return;
+      }
+    }
+
+    statusEl.textContent = "⏳ جاري قراءة الصورة تلقائياً بدون مفتاح API...";
+    try {
+      const result = await window.Tesseract.recognize(dataUrl, "eng", {
+        logger: (m) => {
+          if (m && m.status === "recognizing text" && typeof m.progress === "number") {
+            statusEl.textContent = `⏳ جاري استخراج النص من الصورة... ${Math.round(m.progress * 100)}%`;
+          }
+        }
+      });
+      const text = (result && result.data && result.data.text) ? result.data.text : "";
+      const name = extractDrugName(text);
+      const expiry = parseExpiryFromText(text);
+      const { category, location } = guessCategoryAndLocation(text);
+
+      pendingScanItems = [{
+        name,
+        category,
+        time: "09:00",
+        meal: "بعد الأكل",
+        expiry,
+        location
+      }];
+      statusEl.textContent = name
+        ? "✅ تمت قراءة الصورة تلقائياً! راجع الاسم والصلاحية واضغط حفظ (أو أضف مفتاح 🔑 AI للروشتات بخط اليد)."
+        : "تم مسح الصورة — لم يُلتقط اسم واضح؛ أكمل الاسم بالأسفل (أو استخدم 🔑 AI للروشتات بخط اليد):";
+    } catch (err) {
+      pendingScanItems = [{ name: "", category: "عناية", time: "09:00", meal: "بعد الأكل", expiry: addDaysISO(180), location: "درج الغرفة الجاف" }];
+      statusEl.textContent = "تعذرت القراءة التلقائية؛ أكمل البيانات بالأسفل واضغط حفظ:";
+    }
+    renderScanItems();
+  }
+
+  async function handleSmartScanFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const dataUrl = String(reader.result);
+      const previewEl = document.getElementById("scanPreviewImg");
+      previewEl.src = dataUrl;
+      previewEl.style.display = "block";
+      document.getElementById("scanModal").classList.add("open");
+      document.getElementById("scanKeyPanel").style.display = "none";
+
+      let key = "";
+      try { key = localStorage.getItem(GEMINI_KEY_STORAGE) || ""; } catch (e) {}
+
+      if (!key) {
+        await runDirectOcrScan(dataUrl);
+        return;
+      }
+
+      document.getElementById("scanStatusMsg").textContent = "⏳ جاري تحليل الصورة واستخراج أسماء الأدوية والمواعيد والصلاحية...";
+      document.getElementById("scanResultsList").innerHTML = "";
+      document.getElementById("scanActionsRow").style.display = "none";
+
+      try {
+        const base64Data = dataUrl.split(",")[1];
+        const mimeType = file.type || "image/jpeg";
+        const prompt = `حلل صورة الروشتة أو علبة الدواء واستخرج الأدوية كـ JSON فقط بدون أي نص إضافي أو علامات markdown بالشكل التالي:
+[{"name":"اسم الدواء","category":"مسكن أو فيتامين أو برد أو عناية","time":"09:00","meal":"بعد الأكل أو قبل الأكل أو على الريق أو أي وقت","expiry":"YYYY-MM-DD","location":"درج الغرفة الجاف أو باب الثلاجة"}]
+إذا لم يظهر تاريخ صلاحية واضح استخدم "${addDaysISO(180)}".`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mimeType, data: base64Data } }
+              ]
+            }]
+          })
+        });
+        const json = await res.json();
+        const rawText = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0]
+          ? json.candidates[0].content.parts[0].text.trim()
+          : "";
+        const cleaned = rawText.replace(/```json|```/gi, "").trim();
+        const parsed = JSON.parse(cleaned);
+        if (Array.isArray(parsed) && parsed.length) {
+          pendingScanItems = parsed.map(x => ({
+            name: String(x.name || "").trim(),
+            category: ["مسكن", "فيتامين", "برد", "عناية"].includes(x.category) ? x.category : "عناية",
+            time: /^\d{2}:\d{2}$/.test(x.time) ? x.time : "09:00",
+            meal: ["بعد الأكل", "قبل الأكل", "على الريق", "أي وقت"].includes(x.meal) ? x.meal : "بعد الأكل",
+            expiry: /^\d{4}-\d{2}-\d{2}$/.test(x.expiry) ? x.expiry : addDaysISO(180),
+            location: String(x.location || "درج الغرفة الجاف")
+          }));
+          document.getElementById("scanStatusMsg").textContent = `✅ تم استخراج ${pendingScanItems.length} صنف تلقائياً! راجعها واضغط حفظ:`;
+        } else {
+          throw new Error("empty");
+        }
+      } catch (err) {
+        pendingScanItems = [{ name: "", category: "عناية", time: "09:00", meal: "بعد الأكل", expiry: addDaysISO(180), location: "درج الغرفة الجاف" }];
+        document.getElementById("scanStatusMsg").textContent = "تعذر الاستخراج التلقائي؛ تأكد من صحة مفتاح AI أو أدخل البيانات يدوياً بالأسفل:";
+      }
+      renderScanItems();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  ["scanInputRoutine", "scanInputPharmacy"].forEach(id => {
+    document.getElementById(id).addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleSmartScanFile(file);
+      e.target.value = "";
+    });
+  });
+
+  ["openScanSettingsBtn1", "openScanSettingsBtn2"].forEach(id => {
+    document.getElementById(id).addEventListener("click", () => openScanKeySettings());
+  });
+
+  document.getElementById("toggleScanKeyBtn").addEventListener("click", () => {
+    const panel = document.getElementById("scanKeyPanel");
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+    try { document.getElementById("geminiKeyInput").value = localStorage.getItem(GEMINI_KEY_STORAGE) || ""; } catch (e) {}
+  });
+
+  document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
+    const val = document.getElementById("geminiKeyInput").value.trim();
+    try { localStorage.setItem(GEMINI_KEY_STORAGE, val); } catch (e) {}
+    document.getElementById("scanKeyPanel").style.display = "none";
+    showToast(val ? "تم حفظ مفتاح AI للقراءة التلقائية ✅" : "تم مسح المفتاح");
+  });
+
+  document.getElementById("closeScanModal").addEventListener("click", () => {
+    document.getElementById("scanModal").classList.remove("open");
+  });
+  document.getElementById("scanModal").addEventListener("click", (e) => {
+    if (e.target.id === "scanModal") document.getElementById("scanModal").classList.remove("open");
+  });
+
+  document.getElementById("scanResultsList").addEventListener("input", (e) => {
+    const field = e.target.getAttribute("data-scan-field");
+    const idx = e.target.getAttribute("data-scan-idx");
+    if (field && idx !== null && pendingScanItems[idx]) {
+      pendingScanItems[idx][field] = e.target.value;
+    }
+  });
+
+  document.getElementById("scanResultsList").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-rm-scan]");
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-rm-scan"), 10);
+    pendingScanItems.splice(idx, 1);
+    renderScanItems();
+  });
+
+  document.getElementById("confirmScanAllBtn").addEventListener("click", () => {
+    const valid = pendingScanItems.filter(x => (x.name || "").trim().length > 0);
+    if (!valid.length) {
+      showToast("أدخل اسم دواء واحد على الأقل");
+      return;
+    }
+    const activeR = getActiveRoutines();
+    const activeP = getActivePharmacy();
+    let added = 0;
+    for (const item of valid) {
+      if (!state.isPro && (activeR.length >= PRO_CONFIG.freeRoutineLimit || activeP.length >= PRO_CONFIG.freePharmacyLimit)) {
+        openProModal("وصلت للحد المجاني. فعّل باقة Pro لإضافة أدوية ومواعيد غير محدودة:");
+        break;
+      }
+      const idSuffix = Date.now() + "_" + added;
+      activeR.push({ id: "r_" + idSuffix, name: item.name.trim(), time: item.time || "09:00", meal: item.meal || "بعد الأكل", takenToday: false });
+      activeP.push({ id: "m_" + idSuffix, name: item.name.trim(), category: item.category || "عناية", expiry: item.expiry || addDaysISO(180), location: item.location || "درج الغرفة الجاف", openedDate: "", openedDays: 0 });
+      added++;
+    }
+    if (added > 0) {
+      saveState();
+      renderRoutines();
+      renderPharmacy();
+      document.getElementById("scanModal").classList.remove("open");
+      pendingScanItems = [];
+      showToast(`✅ تمت إضافة ${added} دواء في يومي وصيدلية البيت`);
+    }
+  });
+
+  // حاسبة الاحتياج اليومي من الماء حسب الوزن
+  document.getElementById("calcWaterGoalBtn").addEventListener("click", () => {
+    const w = parseFloat(document.getElementById("weightCalcInput").value);
+    if (!w || w < 20 || w > 200) {
+      showToast("أدخل وزناً صحيحاً بالكيلوجرام (مثال: 70)");
+      return;
+    }
+    const extra = parseInt(document.getElementById("activityCalcSelect").value, 10) || 0;
+    // 33 مل لكل كجم مقسمة على كوب 250 مل + الإضافة اليومية
+    const cups = Math.min(20, Math.max(4, Math.round((w * 33) / 250) + extra));
+    state.water.goal = cups;
+    saveState();
+    renderWater();
+    showToast(`💧 هدفك اليومي المقترح: ${cups} أكواب مياه`);
+  });
+
+  // قوالب الروتين الجاهزة (بضغطة واحدة)
+  const ROUTINE_TEMPLATES = {
+    winter: [
+      { name: "فيتامين د3", time: "14:00", meal: "بعد الأكل", pillsLeft: 30 },
+      { name: "فيتامين سي", time: "10:00", meal: "بعد الأكل", pillsLeft: 20 }
+    ],
+    focus: [
+      { name: "أوميجا 3", time: "14:30", meal: "بعد الأكل", pillsLeft: 30 },
+      { name: "مغنيسيوم", time: "21:30", meal: "قبل الأكل", pillsLeft: 30 }
+    ],
+    fasting: [
+      { name: "فيتامينات عامة", time: "18:30", meal: "بعد الأكل", pillsLeft: 30 },
+      { name: "زنك / حديد", time: "03:00", meal: "قبل الأكل", pillsLeft: 30 }
+    ]
+  };
+
+  document.getElementById("routineForm").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-tpl]");
+    if (!btn) return;
+    const tplKey = btn.getAttribute("data-tpl");
+    const items = ROUTINE_TEMPLATES[tplKey];
+    if (!items) return;
+    const activeR = getActiveRoutines();
+    let added = 0;
+    for (const it of items) {
+      if (!state.isPro && activeR.length >= PRO_CONFIG.freeRoutineLimit) {
+        openProModal(`وصلت للحد المجاني (${PRO_CONFIG.freeRoutineLimit} مواعيد). فعّل Pro لإضافة القالب بالكامل:`);
+        break;
+      }
+      if (!activeR.some(x => x.name === it.name)) {
+        activeR.push({ id: "r_" + Date.now() + "_" + added, name: it.name, time: it.time, meal: it.meal, pillsLeft: it.pillsLeft, takenToday: false });
+        added++;
+      }
+    }
+    if (added > 0) {
+      saveState();
+      renderRoutines();
+      showToast(`✅ تمت إضافة ${added} مواعيد من القالب الجاهز`);
+    } else {
+      showToast("مواعيد هذا القالب مضافة بالفعل");
+    }
+  });
+
+  function initApp() {
+    loadState();
+
+    // عرض تاريخ اليوم بالعربية
+    try {
+      const formatted = new Date().toLocaleDateString("ar-EG", { weekday: "short", day: "numeric", month: "short" });
+      document.getElementById("todayDatePill").textContent = formatted;
+    } catch (e) {
+      document.getElementById("todayDatePill").textContent = getTodayISO();
+    }
+
+    // مزامنة الزر النشط لمؤقت الجلوس
+    document.querySelectorAll("#timerPresets .pill-btn").forEach(btn => {
+      const m = parseInt(btn.getAttribute("data-minutes"), 10);
+      btn.classList.toggle("active", m === state.timerMinutes);
+    });
+    timerSecondsLeft = state.timerMinutes * 60;
+
+    renderWater();
+    renderRoutines();
+    renderTimer();
+    renderPharmacy();
+    renderDecodeLibrary();
+
+    // فحص دوري كل دقيقة لإعادة ضبط اليوم تلقائياً إذا بقي التطبيق مفتوحاً لليوم التالي
+    setInterval(() => {
+      const prevDate = state.lastActiveDate;
+      checkDailyReset();
+      if (state.lastActiveDate !== prevDate) {
+        renderWater();
+        renderRoutines();
+        showToast("صباح جديد! تم تحديث متابعة اليوم تلقائياً");
+      }
+    }, 60000);
+  }
+
+  try { initApp(); } catch (err) { console.error(err); }
+</script>
+</body>
+</html>
